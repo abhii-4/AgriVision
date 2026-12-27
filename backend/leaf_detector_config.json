@@ -1,0 +1,10 @@
+{
+    "image_size": [
+        128,
+        128
+    ],
+    "classes": {
+        "0": "Non-Leaf",
+        "1": "Leaf"
+    }
+}
