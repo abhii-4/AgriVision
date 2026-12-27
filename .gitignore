@@ -1,33 +1,19 @@
-
-# Dataset folders
 Datasets/
 frontend/Leaf_Dataset/
 frontend/Plant_Image/
-
-# Dataset files
 *.csv
 *.xlsx
 *.xls
-
-# Jupyter notebooks
 *.ipynb
-
-# Python cache
 __pycache__/
 *.pyc
 *.pyo
-
-# Virtual environments
 venv/
 .venv/
 env/
-
-# Environment variables
 .env
 .env.*
 !.env.example
-
-# Temporary files
 .DS_Store
 Thumbs.db
 *.log
