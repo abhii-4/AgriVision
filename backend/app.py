@@ -12,6 +12,7 @@ import tensorflow as tf
 from PIL import Image
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from huggingface_hub import hf_hub_download
 
 
 app = Flask(__name__)
@@ -21,32 +22,34 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 logging.basicConfig(level=logging.INFO)
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_REPO = "abhii4/AgriVision-Models"
 
 
-# Load environmental prediction model
+def download_model(filename):
+    return hf_hub_download(
+        repo_id=MODEL_REPO,
+        filename=filename
+    )
+
+
 model = joblib.load(
-    os.path.join(BASE_DIR, "crop_disease_model.pkl")
+    download_model("crop_disease_model.pkl")
 )
 
 model_features = joblib.load(
-    os.path.join(BASE_DIR, "model_features.pkl")
+    download_model("model_features.pkl")
 )
 
-
-# Load image prediction models
 cnn_model = tf.keras.models.load_model(
-    os.path.join(BASE_DIR, "plant_disease_cnn.keras")
+    download_model("plant_disease_cnn.keras")
 )
 
 leaf_detector = tf.keras.models.load_model(
-    os.path.join(BASE_DIR, "leaf_detector.keras")
+    download_model("leaf_detector.keras")
 )
 
-
-# Load disease class names
 with open(
-    os.path.join(BASE_DIR, "class_names.json"), "r"
+    download_model("class_names.json"), "r"
 ) as f:
     class_names = json.load(f)
 
