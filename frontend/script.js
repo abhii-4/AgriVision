@@ -17,6 +17,51 @@ const downloadReportButton = document.getElementById("downloadReportButton");
 const pdfReportActions = document.querySelector(".pdf-report-actions");
 const predictionContainer = document.querySelector(".prediction-container");
 
+const navbar = document.querySelector(".navbar");
+const navContainer = document.querySelector(".nav-container");
+const navLinks = document.querySelector(".nav-links");
+
+if (navbar && navContainer && navLinks) {
+    const menuButton = document.createElement("button");
+
+    menuButton.type = "button";
+    menuButton.className = "mobile-menu-toggle";
+    menuButton.innerHTML = "⋮";
+    menuButton.setAttribute("aria-label", "Toggle navigation menu");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-controls", "mobileNavigation");
+
+    navLinks.id = "mobileNavigation";
+
+    navContainer.insertBefore(menuButton, navLinks);
+
+    menuButton.addEventListener("click", function() {
+        const isOpen = navLinks.classList.toggle("mobile-menu-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", function() {
+            navLinks.classList.remove("mobile-menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!navbar.contains(event.target)) {
+            navLinks.classList.remove("mobile-menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            navLinks.classList.remove("mobile-menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
 const soilFeatures = [
     "Nitrogen",
     "Phosphorus",

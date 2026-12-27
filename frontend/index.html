@@ -28,7 +28,17 @@
                 <span>Agri<span class="brand-highlight">Vision</span></span>
             </a>
 
-            <div class="nav-links">
+            <button
+                type="button"
+                class="nav-menu-toggle"
+                id="navMenuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <span>•••</span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
                 <a href="#home">Home</a>
                 <a href="#prediction">Disease Prediction</a>
                 <a href="#environment">Environmental Analysis</a>
@@ -293,17 +303,30 @@
 
                     <div class="pdf-report-actions">
 
-                        <button
-                            type="button"
-                            id="downloadReportButton"
-                            class="primary-button"
-                            hidden
-                            disabled>
-                            Download Combined PDF Report ↓
-                        </button>
+                        <div class="pdf-action-buttons">
+
+                            <button
+                                type="button"
+                                id="downloadReportButton"
+                                class="primary-button"
+                                hidden
+                                disabled>
+                                Download Combined PDF Report ↓
+                            </button>
+
+                            <button
+                                type="button"
+                                id="shareReportButton"
+                                class="secondary-button"
+                                hidden
+                                disabled>
+                                Share PDF ↗
+                            </button>
+
+                        </div>
 
                         <p>
-                            Complete both predictions to download your combined AgriVision report.
+                            Complete both predictions to download or share your combined AgriVision report.
                         </p>
 
                     </div>
@@ -565,4 +588,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
