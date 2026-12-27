@@ -15,6 +15,10 @@ from flask_cors import CORS
 from huggingface_hub import hf_hub_download
 
 
+os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
+os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
 app = Flask(__name__)
 CORS(app)
 
@@ -107,13 +111,10 @@ def compact_predict_proba(X, model):
     )
 
     for start in offsets:
-
         for row_index, row in enumerate(X):
-
             node = int(start)
 
             while left[node] != -1:
-
                 feature = features[node]
 
                 if row[feature] <= thresholds[node]:
@@ -135,7 +136,10 @@ def load_tensorflow_model(filename):
 
     model_path = get_model_path(filename)
 
-    loaded_model = tf.keras.models.load_model(model_path)
+    loaded_model = tf.keras.models.load_model(
+        model_path,
+        compile=False
+    )
 
     logging.info("TensorFlow model loaded: %s", filename)
 
@@ -146,9 +150,7 @@ def release_tensorflow_model(model):
     import tensorflow as tf
 
     del model
-
     tf.keras.backend.clear_session()
-
     gc.collect()
 
 
@@ -397,7 +399,6 @@ def predict():
     validated_values = {}
 
     for feature in model_features:
-
         value = input_data[feature]
 
         if isinstance(value, bool) or not isinstance(
@@ -419,7 +420,6 @@ def predict():
         validated_values[feature] = value
 
     for feature in crop_features:
-
         value = validated_values[feature]
 
         if value not in (0, 1):
@@ -446,7 +446,6 @@ def predict():
 
     try:
         with environment_lock:
-
             current_model = get_environment_model()
 
             probabilities = compact_predict_proba(
@@ -515,38 +514,43 @@ def predict_image():
         image_bytes = image_file.read()
 
         try:
-            image = Image.open(BytesIO(image_bytes))
+            with Image.open(BytesIO(image_bytes)) as opened_image:
+                image_format = opened_image.format
+
+                if image_format not in ["JPEG", "PNG"]:
+                    return jsonify({
+                        "success": False,
+                        "error": "Only JPG and PNG images are supported."
+                    }), 400
+
+                image = opened_image.convert("RGB")
+
         except Exception:
             return jsonify({
                 "success": False,
                 "error": "Invalid or corrupted image file."
             }), 400
 
-        if image.format not in ["JPEG", "PNG"]:
-            return jsonify({
-                "success": False,
-                "error": "Only JPG and PNG images are supported."
-            }), 400
-
-        image = image.convert("RGB")
-
-        leaf_image = image.resize((128, 128))
-
-        leaf_array = np.array(
-            leaf_image,
-            dtype=np.float32
-        ) / 255.0
-
-        leaf_array = np.expand_dims(
-            leaf_array,
-            axis=0
-        )
+        del image_bytes
 
         with image_lock:
 
             leaf_detector = None
+            leaf_array = None
 
             try:
+                leaf_image = image.resize((128, 128))
+
+                leaf_array = np.asarray(
+                    leaf_image,
+                    dtype=np.float32
+                ) / 255.0
+
+                leaf_array = np.expand_dims(
+                    leaf_array,
+                    axis=0
+                )
+
                 leaf_detector = load_tensorflow_model(
                     "leaf_detector.keras"
                 )
@@ -563,6 +567,7 @@ def predict_image():
                     release_tensorflow_model(leaf_detector)
                     leaf_detector = None
 
+                del leaf_array
                 gc.collect()
 
             if leaf_score < 0.5:
@@ -573,15 +578,13 @@ def predict_image():
                 }), 400
 
             cnn_model = None
+            image_array = None
+            disease_image = None
 
             try:
-                cnn_model = load_tensorflow_model(
-                    "plant_disease_cnn.keras"
-                )
-
                 disease_image = image.resize((224, 224))
 
-                image_array = np.array(
+                image_array = np.asarray(
                     disease_image,
                     dtype=np.float32
                 )
@@ -589,6 +592,10 @@ def predict_image():
                 image_array = np.expand_dims(
                     image_array,
                     axis=0
+                )
+
+                cnn_model = load_tensorflow_model(
+                    "plant_disease_cnn.keras"
                 )
 
                 predictions = cnn_model.predict(
@@ -621,7 +628,6 @@ def predict_image():
                 top_predictions = []
 
                 for index in top_indices:
-
                     original_class = class_names[index]
 
                     disease_name = cnn_disease_mapping.get(
@@ -656,9 +662,11 @@ def predict_image():
                     release_tensorflow_model(cnn_model)
                     cnn_model = None
 
+                del image_array
+                del disease_image
                 gc.collect()
 
-        return jsonify(result)
+            return jsonify(result)
 
     except Exception:
         logging.exception("Image prediction failed")

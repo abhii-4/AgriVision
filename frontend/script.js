@@ -41,6 +41,22 @@ const features = [...soilFeatures, ...weatherFeatures];
 let environmentalReportData = null;
 let leafReportData = null;
 let currentImageURL = null;
+let shareReportButton = null;
+
+if (downloadReportButton) {
+    shareReportButton = document.createElement("button");
+    shareReportButton.id = "shareReportButton";
+    shareReportButton.type = "button";
+    shareReportButton.textContent = "Share PDF ↗";
+    shareReportButton.className = downloadReportButton.className;
+    shareReportButton.hidden = true;
+    shareReportButton.disabled = true;
+
+    downloadReportButton.insertAdjacentElement(
+        "afterend",
+        shareReportButton
+    );
+}
 
 function generateInputs(featureList, container) {
     if (!container) return;
@@ -236,6 +252,11 @@ function updateReportButton() {
     downloadReportButton.hidden = !ready;
     downloadReportButton.disabled = !ready;
 
+    if (shareReportButton) {
+        shareReportButton.hidden = !ready;
+        shareReportButton.disabled = !ready;
+    }
+
     if (hasEnvironmental && hasLeaf) {
         downloadReportButton.textContent = "Download Combined PDF Report ↓";
     } else {
@@ -297,7 +318,7 @@ if (predictionForm) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:5000/predict",
+                "https://agrivision-backend-3lyu.onrender.com/predict",
                 {
                     method: "POST",
                     headers: {
@@ -519,7 +540,7 @@ if (imagePredictButton && leafImage && imageResult) {
 
             try {
                 const response = await fetch(
-                    "http://127.0.0.1:5000/predict-image",
+                    "https://agrivision-backend-3lyu.onrender.com/predict-image",
                     {
                         method: "POST",
                         body: formData
@@ -588,13 +609,13 @@ if (environmentalSection && leafSection && predictionTabs.length) {
 
 function createPDFReport() {
     if (!environmentalReportData && !leafReportData) {
-        alert("Please complete a prediction before downloading the report.");
-        return;
+        throw new Error("Please complete a prediction before generating the report.");
     }
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("PDF library could not be loaded. Please check your internet connection and refresh the page.");
-        return;
+        throw new Error(
+            "PDF library could not be loaded. Please check your internet connection and refresh the page."
+        );
     }
 
     const { jsPDF } = window.jspdf;
@@ -898,11 +919,118 @@ function createPDFReport() {
             ? "AgriVision_Environmental_Prediction_Report.pdf"
             : "AgriVision_Leaf_Prediction_Report.pdf";
 
-    doc.save(fileName);
+    const pdfBlob = doc.output("blob");
+
+    return {
+        blob: pdfBlob,
+        fileName: fileName
+    };
+}
+
+function downloadPDFReport() {
+    try {
+        const report = createPDFReport();
+
+        const downloadURL = URL.createObjectURL(report.blob);
+        const link = document.createElement("a");
+
+        link.href = downloadURL;
+        link.download = report.fileName;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(downloadURL);
+        }, 1000);
+
+    } catch (error) {
+        alert(error.message);
+        console.error("PDF Download Error:", error);
+    }
+}
+
+async function sharePDFReport() {
+    if (!environmentalReportData && !leafReportData) {
+        alert("Please complete a prediction before sharing the report.");
+        return;
+    }
+
+    if (!shareReportButton) return;
+
+    shareReportButton.disabled = true;
+    shareReportButton.textContent = "Preparing PDF...";
+
+    try {
+        const report = createPDFReport();
+
+        const pdfFile = new File(
+            [report.blob],
+            report.fileName,
+            {
+                type: "application/pdf"
+            }
+        );
+
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [pdfFile] })
+        ) {
+            await navigator.share({
+                files: [pdfFile],
+                title: "AgriVision Prediction Report",
+                text: "Here is my AgriVision crop health prediction report."
+            });
+
+        } else {
+            const downloadURL = URL.createObjectURL(report.blob);
+            const link = document.createElement("a");
+
+            link.href = downloadURL;
+            link.download = report.fileName;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(downloadURL);
+            }, 1000);
+
+            const message =
+                "Here is my AgriVision crop health prediction report. " +
+                "I have downloaded the PDF. Please find it attached.";
+
+            window.open(
+                "https://wa.me/?text=" + encodeURIComponent(message),
+                "_blank"
+            );
+
+            alert(
+                "Your PDF has been downloaded. Attach the downloaded PDF in WhatsApp to send the actual report."
+            );
+        }
+
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            console.error("PDF Sharing Error:", error);
+            alert("Could not share the PDF. Please download it and share manually.");
+        }
+
+    } finally {
+        shareReportButton.disabled = false;
+        shareReportButton.textContent = "Share PDF ↗";
+    }
 }
 
 if (downloadReportButton) {
-    downloadReportButton.addEventListener("click", createPDFReport);
+    downloadReportButton.addEventListener("click", downloadPDFReport);
+}
+
+if (shareReportButton) {
+    shareReportButton.addEventListener("click", sharePDFReport);
 }
 
 updateReportButton();
