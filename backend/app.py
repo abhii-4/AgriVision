@@ -28,17 +28,14 @@ MODEL_REPO = "abhii4/AgriVision-Models"
 def download_model(filename):
     return hf_hub_download(
         repo_id=MODEL_REPO,
-        filename=filename
+        filename=filename,
+        repo_type="model"
     )
 
 
-model = joblib.load(
-    download_model("crop_disease_model.pkl")
-)
+model = joblib.load(download_model("crop_disease_model.pkl"))
 
-model_features = joblib.load(
-    download_model("model_features.pkl")
-)
+model_features = joblib.load(download_model("model_features.pkl"))
 
 cnn_model = tf.keras.models.load_model(
     download_model("plant_disease_cnn.keras")
@@ -48,9 +45,7 @@ leaf_detector = tf.keras.models.load_model(
     download_model("leaf_detector.keras")
 )
 
-with open(
-    download_model("class_names.json"), "r"
-) as f:
+with open(download_model("class_names.json"), "r", encoding="utf-8") as f:
     class_names = json.load(f)
 
 
@@ -97,7 +92,6 @@ disease_information = {
             "Remove infected plant debris"
         ]
     },
-
     "Healthy": {
         "description": "The model classifies the crop image as belonging to a healthy category.",
         "symptoms": [
@@ -112,7 +106,6 @@ disease_information = {
             "Use healthy planting material"
         ]
     },
-
     "Early Blight": {
         "description": "A fungal disease commonly affecting potato and tomato.",
         "symptoms": [
@@ -130,7 +123,6 @@ disease_information = {
             "Avoid prolonged leaf wetness"
         ]
     },
-
     "Late Blight": {
         "description": "A destructive disease commonly affecting potato and tomato.",
         "symptoms": [
@@ -148,7 +140,6 @@ disease_information = {
             "Remove infected plants and residues"
         ]
     },
-
     "Leaf Mold": {
         "description": "A fungal disease that commonly affects tomato leaves.",
         "symptoms": [
@@ -166,7 +157,6 @@ disease_information = {
             "Remove infected leaves"
         ]
     },
-
     "Septoria Leaf Spot": {
         "description": "A fungal disease that causes small spots on tomato leaves.",
         "symptoms": [
@@ -184,7 +174,6 @@ disease_information = {
             "Practice crop rotation"
         ]
     },
-
     "Spider Mites Infestation": {
         "description": "Spider mites are tiny pests that feed on plant cells.",
         "symptoms": [
@@ -202,7 +191,6 @@ disease_information = {
             "Use integrated pest management"
         ]
     },
-
     "Target Spot": {
         "description": "A fungal disease that produces target-like lesions on tomato leaves.",
         "symptoms": [
@@ -220,7 +208,6 @@ disease_information = {
             "Avoid prolonged leaf wetness"
         ]
     },
-
     "Leaf Curl Virus": {
         "description": "A viral disease that commonly affects tomato and other crops.",
         "symptoms": [
@@ -238,7 +225,6 @@ disease_information = {
             "Remove infected plants"
         ]
     },
-
     "Mosaic Virus": {
         "description": "A viral disease producing mosaic patterns on plant leaves.",
         "symptoms": [
