@@ -2,12 +2,12 @@
 import os
 import json
 import logging
+import gc
+import threading
 from io import BytesIO
 
 import joblib
 import numpy as np
-import pandas as pd
-import tensorflow as tf
 
 from PIL import Image
 from flask import Flask, request, jsonify
@@ -22,10 +22,24 @@ app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 logging.basicConfig(level=logging.INFO)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_REPO = "abhii4/AgriVision-Models"
 
+environment_model = None
 
-def download_model(filename):
+environment_lock = threading.Lock()
+image_lock = threading.Lock()
+
+
+def get_model_path(filename):
+    local_path = os.path.join(BASE_DIR, filename)
+
+    if os.path.exists(local_path):
+        logging.info("Using local model: %s", filename)
+        return local_path
+
+    logging.info("Downloading model: %s", filename)
+
     return hf_hub_download(
         repo_id=MODEL_REPO,
         filename=filename,
@@ -33,19 +47,15 @@ def download_model(filename):
     )
 
 
-model = joblib.load(download_model("crop_disease_model.pkl"))
-
-model_features = joblib.load(download_model("model_features.pkl"))
-
-cnn_model = tf.keras.models.load_model(
-    download_model("plant_disease_cnn.keras")
+model_features = joblib.load(
+    get_model_path("model_features.pkl")
 )
 
-leaf_detector = tf.keras.models.load_model(
-    download_model("leaf_detector.keras")
-)
-
-with open(download_model("class_names.json"), "r", encoding="utf-8") as f:
+with open(
+    get_model_path("class_names.json"),
+    "r",
+    encoding="utf-8"
+) as f:
     class_names = json.load(f)
 
 
@@ -53,6 +63,93 @@ crop_features = [
     feature for feature in model_features
     if feature.startswith("Crop_")
 ]
+
+
+def get_environment_model():
+    global environment_model
+
+    if environment_model is None:
+        logging.info("Loading compact environmental model...")
+
+        model_path = get_model_path(
+            "crop_disease_model_compact.npz"
+        )
+
+        with np.load(model_path, allow_pickle=True) as archive:
+            environment_model = {
+                key: archive[key]
+                for key in archive.files
+            }
+
+        logging.info("Compact environmental model loaded.")
+
+    return environment_model
+
+
+def compact_predict_proba(X, model):
+    X = np.asarray(X, dtype=np.float64)
+
+    if X.ndim == 1:
+        X = X.reshape(1, -1)
+
+    left = model["children_left"]
+    right = model["children_right"]
+    features = model["features"]
+    thresholds = model["thresholds"]
+    leaf_classes = model["leaf_classes"]
+    offsets = model["tree_offsets"]
+
+    number_of_classes = len(model["classes"])
+
+    votes = np.zeros(
+        (len(X), number_of_classes),
+        dtype=np.float64
+    )
+
+    for start in offsets:
+
+        for row_index, row in enumerate(X):
+
+            node = int(start)
+
+            while left[node] != -1:
+
+                feature = features[node]
+
+                if row[feature] <= thresholds[node]:
+                    node = int(start) + int(left[node])
+                else:
+                    node = int(start) + int(right[node])
+
+            class_index = int(leaf_classes[node])
+
+            votes[row_index, class_index] += 1
+
+    return votes / len(offsets)
+
+
+def load_tensorflow_model(filename):
+    import tensorflow as tf
+
+    logging.info("Loading TensorFlow model: %s", filename)
+
+    model_path = get_model_path(filename)
+
+    loaded_model = tf.keras.models.load_model(model_path)
+
+    logging.info("TensorFlow model loaded: %s", filename)
+
+    return loaded_model
+
+
+def release_tensorflow_model(model):
+    import tensorflow as tf
+
+    del model
+
+    tf.keras.backend.clear_session()
+
+    gc.collect()
 
 
 cnn_disease_mapping = {
@@ -342,35 +439,51 @@ def predict():
             "error": "Please select exactly one crop."
         }), 400
 
+    input_values = [
+        validated_values[feature]
+        for feature in model_features
+    ]
+
     try:
-        input_df = pd.DataFrame(
-            [[validated_values[feature] for feature in model_features]],
-            columns=model_features
-        )
+        with environment_lock:
 
-        prediction = model.predict(input_df)[0]
-        probabilities = model.predict_proba(input_df)[0]
+            current_model = get_environment_model()
 
-        confidence = float(np.max(probabilities) * 100)
+            probabilities = compact_predict_proba(
+                input_values,
+                current_model
+            )[0]
 
-        top_indices = np.argsort(probabilities)[::-1][:3]
+            classes = current_model["classes"]
 
-        top_predictions = []
+            predicted_index = int(np.argmax(probabilities))
 
-        for index in top_indices:
-            top_predictions.append({
-                "disease": str(model.classes_[index]),
-                "confidence": round(
-                    float(probabilities[index] * 100), 2
-                )
-            })
+            prediction = classes[predicted_index]
 
-        return jsonify({
-            "success": True,
-            "predicted_disease": str(prediction),
-            "confidence": round(confidence, 2),
-            "top_predictions": top_predictions
-        })
+            confidence = float(
+                np.max(probabilities) * 100
+            )
+
+            top_indices = np.argsort(probabilities)[::-1][:3]
+
+            top_predictions = []
+
+            for index in top_indices:
+                top_predictions.append({
+                    "disease": str(classes[index]),
+                    "confidence": round(
+                        float(probabilities[index] * 100), 2
+                    )
+                })
+
+            result = {
+                "success": True,
+                "predicted_disease": str(prediction),
+                "confidence": round(confidence, 2),
+                "top_predictions": top_predictions
+            }
+
+        return jsonify(result)
 
     except Exception:
         logging.exception("Environmental prediction failed")
@@ -429,89 +542,123 @@ def predict_image():
             axis=0
         )
 
-        leaf_score = float(
-            leaf_detector.predict(
-                leaf_array,
-                verbose=0
-            )[0][0]
-        )
+        with image_lock:
 
-        if leaf_score < 0.5:
-            return jsonify({
-                "success": False,
-                "error": "No leaf detected. Please upload a clear plant leaf image.",
-                "leaf_detected": False
-            }), 400
+            leaf_detector = None
 
-        disease_image = image.resize((224, 224))
+            try:
+                leaf_detector = load_tensorflow_model(
+                    "leaf_detector.keras"
+                )
 
-        image_array = np.array(
-            disease_image,
-            dtype=np.float32
-        )
+                leaf_score = float(
+                    leaf_detector.predict(
+                        leaf_array,
+                        verbose=0
+                    )[0][0]
+                )
 
-        image_array = np.expand_dims(
-            image_array,
-            axis=0
-        )
+            finally:
+                if leaf_detector is not None:
+                    release_tensorflow_model(leaf_detector)
+                    leaf_detector = None
 
-        predictions = cnn_model.predict(
-            image_array,
-            verbose=0
-        )[0]
+                gc.collect()
 
-        predicted_index = int(np.argmax(predictions))
+            if leaf_score < 0.5:
+                return jsonify({
+                    "success": False,
+                    "error": "No leaf detected. Please upload a clear plant leaf image.",
+                    "leaf_detected": False
+                }), 400
 
-        predicted_class = class_names[predicted_index]
+            cnn_model = None
 
-        readable_name = cnn_disease_mapping.get(
-            predicted_class,
-            predicted_class
-        )
+            try:
+                cnn_model = load_tensorflow_model(
+                    "plant_disease_cnn.keras"
+                )
 
-        confidence = float(
-            predictions[predicted_index] * 100
-        )
+                disease_image = image.resize((224, 224))
 
-        predicted_info = disease_information.get(
-            readable_name,
-            {}
-        )
+                image_array = np.array(
+                    disease_image,
+                    dtype=np.float32
+                )
 
-        top_indices = np.argsort(predictions)[::-1][:3]
+                image_array = np.expand_dims(
+                    image_array,
+                    axis=0
+                )
 
-        top_predictions = []
+                predictions = cnn_model.predict(
+                    image_array,
+                    verbose=0
+                )[0]
 
-        for index in top_indices:
+                predicted_index = int(
+                    np.argmax(predictions)
+                )
 
-            original_class = class_names[index]
+                predicted_class = class_names[predicted_index]
 
-            disease_name = cnn_disease_mapping.get(
-                original_class,
-                original_class
-            )
+                readable_name = cnn_disease_mapping.get(
+                    predicted_class,
+                    predicted_class
+                )
 
-            top_predictions.append({
-                "disease": original_class,
-                "disease_name": disease_name,
-                "confidence": round(
-                    float(predictions[index] * 100), 2
-                ),
-                "disease_info": disease_information.get(
-                    disease_name,
+                confidence = float(
+                    predictions[predicted_index] * 100
+                )
+
+                predicted_info = disease_information.get(
+                    readable_name,
                     {}
                 )
-            })
 
-        return jsonify({
-            "success": True,
-            "leaf_detected": True,
-            "predicted_disease": predicted_class,
-            "disease_name": readable_name,
-            "confidence": round(confidence, 2),
-            "disease_info": predicted_info,
-            "top_predictions": top_predictions
-        })
+                top_indices = np.argsort(predictions)[::-1][:3]
+
+                top_predictions = []
+
+                for index in top_indices:
+
+                    original_class = class_names[index]
+
+                    disease_name = cnn_disease_mapping.get(
+                        original_class,
+                        original_class
+                    )
+
+                    top_predictions.append({
+                        "disease": original_class,
+                        "disease_name": disease_name,
+                        "confidence": round(
+                            float(predictions[index] * 100), 2
+                        ),
+                        "disease_info": disease_information.get(
+                            disease_name,
+                            {}
+                        )
+                    })
+
+                result = {
+                    "success": True,
+                    "leaf_detected": True,
+                    "predicted_disease": predicted_class,
+                    "disease_name": readable_name,
+                    "confidence": round(confidence, 2),
+                    "disease_info": predicted_info,
+                    "top_predictions": top_predictions
+                }
+
+            finally:
+                if cnn_model is not None:
+                    release_tensorflow_model(cnn_model)
+                    cnn_model = None
+
+                gc.collect()
+
+        return jsonify(result)
 
     except Exception:
         logging.exception("Image prediction failed")
