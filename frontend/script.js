@@ -1078,4 +1078,12 @@ if (shareReportButton) {
     shareReportButton.addEventListener("click", sharePDFReport);
 }
 
-updateReportButton();
+function updateReportButton() {
+    const hasReport = Boolean(environmentalPrediction || imagePrediction);
+
+    downloadReportButton.hidden = !hasReport;
+    downloadReportButton.disabled = !hasReport;
+
+    shareReportButton.hidden = !hasReport;
+    shareReportButton.disabled = !hasReport;
+}
