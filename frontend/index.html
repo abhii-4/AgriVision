@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,689 +7,334 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#237a45">
     <meta name="description" content="AgriVision - AI-powered crop disease prediction, smart farming assistance and useful farmer services.">
-
     <title>AgriVision | Smart Farming Assistant</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .nav-menu-toggle {
-            display: none !important;
-        }
-
-        .nav-links {
-            display: flex;
-        }
-
-        .pdf-report-actions {
+        .service-image {
+            display: block;
             width: 100%;
-            margin-top: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background: #edf5e9;
         }
 
-        .pdf-action-buttons {
+        .service-card .service-image + .service-icon {
+            display: none;
+        }
+
+        .service-image svg {
+            display: block;
             width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .pdf-action-buttons button {
-            margin: 0;
-        }
-
-        .pdf-report-actions p {
-            margin: 0;
-            text-align: center;
-        }
-
-        #downloadReportButton[hidden],
-        #shareReportButton[hidden],
-        #removeImageButton[hidden],
-        .nav-menu-toggle[hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 850px) {
-            .nav-container {
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
-                position: relative;
-            }
-
-            .nav-menu-toggle {
-                display: inline-flex !important;
-                align-items: center;
-                justify-content: center;
-                margin-left: auto;
-                padding: 8px 12px;
-                border: 0;
-                background: transparent;
-                color: var(--green, #17623a);
-                font-size: 28px;
-                line-height: 1;
-                cursor: pointer;
-            }
-
-            .nav-links {
-                display: none !important;
-                flex-direction: column;
-                align-items: stretch;
-                order: 3;
-                width: 100%;
-                margin: 0;
-                padding: 10px 0;
-                gap: 0;
-                background: var(--white, #ffffff);
-            }
-
-            .nav-links.mobile-menu-open {
-                display: flex !important;
-            }
-
-            .nav-links a {
-                display: block;
-                width: 100%;
-                padding: 13px 16px;
-            }
-
-            .nav-button {
-                display: none !important;
-            }
-
-            .pdf-action-buttons {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .pdf-action-buttons button {
-                width: 100%;
-                max-width: 100%;
-            }
+            height: 100%;
         }
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="nav-container">
-
-            <a href="#home" class="brand" aria-label="AgriVision Home">
-                <span class="brand-icon">🌱</span>
-                <span>Agri<span class="brand-highlight">Vision</span></span>
-            </a>
-
-            <button
-                type="button"
-                class="nav-menu-toggle"
-                id="navMenuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navLinks">
-                <span>•••</span>
-            </button>
-
-            <div class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#prediction">Disease Prediction</a>
-                <a href="#environment">Environmental Analysis</a>
-                <a href="#leaf-disease">Leaf Detection</a>
-                <a href="#farmer-services">Farmer Services</a>
-                <a href="#about">About</a>
-                <a href="mailto:developer@gmail.com">Contact</a>
-            </div>
-
-            <a href="#prediction" class="nav-button">
-                Get Started →
-            </a>
-
-        </div>
-    </nav>
-
-    <main>
-
-        <section class="hero" id="home">
-
-            <div class="hero-container">
-
-                <div class="hero-content">
-
-                    <span class="hero-tag">
-                        🌿 SMART AGRICULTURE TECHNOLOGY
-                    </span>
-
-                    <h1>
-                        A Healthier Crop.
-                        <span>A Better Tomorrow.</span>
-                    </h1>
-
-                    <p>
-                        Empowering farmers with intelligent crop disease
-                        prediction using soil, weather and leaf image analysis.
-                        Make informed decisions for healthier crops.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#prediction" class="primary-button">
-                            Predict Crop Disease →
-                        </a>
-
-                        <a href="#farmer-services" class="secondary-button">
-                            Explore Farmer Services
-                        </a>
-
-                    </div>
-
-                    <div class="hero-features">
-                        <span>✓ Easy to use</span>
-                        <span>✓ AI-powered analysis</span>
-                        <span>✓ Farmer-friendly</span>
-                    </div>
-
-                </div>
-
-                <div class="hero-visual">
-
-                    <div class="hero-image">
-
-                        <div class="hero-slideshow">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
-                                alt="Green agricultural fields"
-                                class="slide slide-1"
-                                fetchpriority="high"
-                            >
-
-                            <img
-                                src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1200&q=85"
-                                alt="Golden agricultural landscape"
-                                class="slide slide-2"
-                                loading="lazy"
-                            >
-
-                            <img
-                                src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85"
-                                alt="Agricultural farming"
-                                class="slide slide-3"
-                                loading="lazy"
-                            >
-
-                            <img
-                                src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=85"
-                                alt="Rural farmland"
-                                class="slide slide-4"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="image-overlay">
-                            <span>🌾</span>
-                            <div>
-                                <strong>Smart Farming</strong>
-                                <p>Technology for healthier agriculture</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="floating-card">
-                        <span class="floating-icon">🌱</span>
-                        <div>
-                            <strong>Grow Smarter</strong>
-                            <p>Protect your crops</p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="features-section" aria-label="AgriVision features">
-
-            <div class="features-container">
-
-                <div class="feature-card">
-                    <span>🌦️</span>
-                    <h3>Weather Analysis</h3>
-                    <p>Analyze environmental conditions that may affect crop health.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span>🧪</span>
-                    <h3>Soil Insights</h3>
-                    <p>Use soil properties and nutrient information for analysis.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span>🤖</span>
-                    <h3>AI Prediction</h3>
-                    <p>Get possible crop disease predictions using machine learning.</p>
-                </div>
-
-                <div class="feature-card">
-                    <span>🍃</span>
-                    <h3>Leaf Disease Detection</h3>
-                    <p>Identify possible plant diseases from uploaded leaf images.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="prediction-section" id="prediction">
-
-            <div class="section-heading">
-
-                <span class="section-tag">CROP HEALTH ASSISTANT</span>
-
-                <h2>Check Your Crop Health</h2>
-
-                <p>
-                    Choose an analysis method below to explore possible
-                    crop diseases using artificial intelligence.
-                </p>
-
-            </div>
-
-            <div class="prediction-container">
-
-                <div class="prediction-tabs">
-
-                    <a href="#environment" class="prediction-tab active" data-target="environment" aria-selected="true">
-                        🌦️ Environmental Prediction
-                    </a>
-
-                    <a href="#leaf-disease" class="prediction-tab" data-target="leaf-disease" aria-selected="false">
-                        🍃 Leaf Image Detection
-                    </a>
-
-                </div>
-
-                <section class="input-section" id="environment">
-
-                    <div class="form-header">
-
-                        <div>
-                            <h3>Environmental Disease Prediction</h3>
-                            <p>
-                                Analyze soil and weather conditions using
-                                the Random Forest model.
-                            </p>
-                        </div>
-
-                        <span class="form-icon">🌿</span>
-
-                    </div>
-
-                    <form id="predictionForm">
-
-                        <div class="input-section">
-
-                            <h4>🌾 Crop Details</h4>
-
-                            <label for="crop">Select your crop</label>
-
-                            <select id="crop" name="crop" required>
-                                <option value="">Choose your crop</option>
-                                <option value="Rice">Rice</option>
-                                <option value="Maize">Maize</option>
-                                <option value="Potato">Potato</option>
-                                <option value="Sugarcane">Sugarcane</option>
-                                <option value="Tomato">Tomato</option>
-                                <option value="Wheat">Wheat</option>
-                            </select>
-
-                        </div>
-
-                        <div class="input-section">
-
-                            <h4>🧪 Soil Information</h4>
-
-                            <p class="section-description">
-                                Enter the nutrient and soil measurements.
-                            </p>
-
-                            <div id="soilFields" class="input-grid"></div>
-
-                        </div>
-
-                        <div class="input-section">
-
-                            <h4>🌦️ Weather Information</h4>
-
-                            <p class="section-description">
-                                Enter the weather and environmental measurements.
-                            </p>
-
-                            <div id="weatherFields" class="input-grid"></div>
-
-                        </div>
-
-                        <div class="form-note">
-                            <span>💡</span>
-                            <p>
-                                Please enter measurements in the appropriate
-                                units. Incorrect values may affect the prediction.
-                            </p>
-                        </div>
-
-                        <button type="submit" id="predictButton" class="primary-button">
-                            <span>Analyze Crop Health</span>
-                            <span>→</span>
-                        </button>
-
-                    </form>
-
-                    <div
-                        id="result"
-                        class="result-container"
-                        aria-live="polite"
-                        aria-atomic="true">
-                    </div>
-
-                    <div class="pdf-report-actions">
-
-                        <div class="pdf-action-buttons">
-
-                            <button
-                                type="button"
-                                id="downloadReportButton"
-                                class="primary-button"
-                                hidden
-                                disabled>
-                                Download Combined PDF Report ↓
-                            </button>
-
-                            <button
-                                type="button"
-                                id="shareReportButton"
-                                class="secondary-button"
-                                hidden
-                                disabled>
-                                Share PDF ↗
-                            </button>
-
-                        </div>
-
-                        <p>
-                            Complete both predictions to download or share your combined AgriVision report.
-                        </p>
-
-                    </div>
-
-                </section>
-
-                <section class="input-section leaf-section" id="leaf-disease" hidden>
-
-                    <div class="form-header">
-
-                        <div>
-                            <h3>Leaf Disease Detection</h3>
-                            <p>
-                                Upload a clear leaf image to identify possible
-                                diseases using the CNN model.
-                            </p>
-                        </div>
-
-                        <span class="form-icon">🍃</span>
-
-                    </div>
-
-                    <form id="imageForm">
-
-                        <div class="upload-area" id="uploadArea">
-
-                            <label for="leafImage" class="upload-label">
-
-                                <span class="upload-icon">↑</span>
-
-                                <h3>Upload Leaf Image</h3>
-
-                                <p>
-                                    Drag and drop your image here or click to browse.
-                                </p>
-
-                                <span class="upload-format">
-                                    Supported formats: JPG, JPEG, PNG
-                                </span>
-
-                                <span class="upload-format">
-                                    Maximum file size: 5 MB
-                                </span>
-
-                            </label>
-
-                            <input
-                                type="file"
-                                id="leafImage"
-                                name="image"
-                                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                                required
-                            >
-
-                            <div class="image-preview-container">
-
-                                <img
-                                    id="imagePreview"
-                                    alt="Uploaded leaf image preview"
-                                >
-
-                                <button
-                                    type="button"
-                                    id="removeImageButton"
-                                    class="remove-image"
-                                    hidden>
-                                    Remove Image
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-note">
-                            <span>💡</span>
-                            <p>
-                                For better results, upload a clear image of
-                                the affected leaf with good lighting.
-                            </p>
-                        </div>
-
-                        <button
-                            type="submit"
-                            id="imagePredictButton"
-                            class="primary-button">
-                            <span>Detect Leaf Disease</span>
-                            <span>→</span>
-                        </button>
-
-                    </form>
-
-                    <div
-                        id="imageResult"
-                        class="result-container"
-                        aria-live="polite"
-                        aria-atomic="true">
-                    </div>
-
-                </section>
-
-            </div>
-
-        </section>
-
-        <section class="farmer-services" id="farmer-services">
-
-            <div class="section-heading">
-
-                <span class="section-tag">FARMER SUPPORT & RESOURCES</span>
-
-                <h2>Farmer Services & Government Schemes</h2>
-
-                <p>
-                    Explore useful agriculture schemes, farming resources
-                    and official government services in one place.
-                </p>
-
-            </div>
-
-            <div class="services-grid">
-
-                <div class="service-card">
-                    <div class="service-icon">🌾</div>
-                    <h3>PM-KISAN</h3>
-                    <p>
-                        Explore farmer registration, e-KYC, beneficiary
-                        information and payment status.
-                    </p>
-                    <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">
-                        Visit Official Portal →
-                    </a>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🛡️</div>
-                    <h3>PM Fasal Bima Yojana</h3>
-                    <p>
-                        Explore crop insurance services, application
-                        information and claim-related assistance.
-                    </p>
-                    <a href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer">
-                        Visit Official Portal →
-                    </a>
-                    <p class="helpline-label">Crop insurance helpline</p>
-                    <p class="helpline-number">14447</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🌱</div>
-                    <h3>Soil Health Card</h3>
-                    <p>
-                        Explore soil testing information, nutrient
-                        recommendations and soil health services.
-                    </p>
-                    <a href="https://soilhealth.dac.gov.in/home" target="_blank" rel="noopener noreferrer">
-                        Visit Official Portal →
-                    </a>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">👨‍🌾</div>
-                    <h3>Farmer Portal</h3>
-                    <p>
-                        Find agriculture-related information, schemes
-                        and useful resources for farmers.
-                    </p>
-                    <a href="https://farmer.gov.in/" target="_blank" rel="noopener noreferrer">
-                        Visit Official Portal →
-                    </a>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">📱</div>
-                    <h3>mKisan Portal</h3>
-                    <p>
-                        Explore mobile-based agriculture information
-                        and advisory services for farmers.
-                    </p>
-                    <a href="https://mkisan.gov.in/" target="_blank" rel="noopener noreferrer">
-                        Visit Official Portal →
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="services-disclaimer">
-                <strong>Important Information</strong>
-                <p>
-                    AgriVision is an independent educational project.
-                    It is not affiliated with or endorsed by any government
-                    department. Government schemes, eligibility and services
-                    are managed by their respective authorities. Please
-                    verify the latest information on official portals.
-                </p>
-            </div>
-
-        </section>
-
-        <section class="about-section" id="about">
-
-            <div class="about-content">
-
-                <span class="section-tag">ABOUT AGRIVISION</span>
-
-                <h2>Technology That Supports Agriculture</h2>
-
-                <p>
-                    AgriVision is an AI-powered agricultural project designed
-                    to help users explore possible crop diseases through
-                    environmental data analysis and leaf image classification.
-                    Our goal is to make agricultural technology easier to
-                    understand and use.
-                </p>
-
-                <p>
-                    The platform combines machine learning and deep learning
-                    to provide two different approaches to crop health analysis.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer class="footer">
-
-        <div class="footer-content">
-
-            <a href="#home" class="brand footer-brand">
-                <span class="brand-icon">🌱</span>
-                <span>Agri<span class="brand-highlight">Vision</span></span>
-            </a>
-
-            <p>Growing a smarter and healthier agricultural future.</p>
-
-            <div class="footer-divider"></div>
-
-            <p class="copyright">
-                © 2026 AgriVision. All Rights Reserved.
-            </p>
-
-            <p class="footer-small">
-                AI-generated predictions are estimates and should not
-                replace expert agricultural advice.
-            </p>
-
-            <p class="footer-small">
-                AgriVision is an independent project and is not an official
-                government website.
-            </p>
-
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#home" class="brand" aria-label="AgriVision Home">
+            <span class="brand-icon">🌱</span>
+            <span>Agri<span class="brand-highlight">Vision</span></span>
+        </a>
+
+        <select id="languageSelector" class="language-selector" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+            <option value="bn">বাংলা</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="mr">मराठी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+        </select>
+
+        <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span>•••</span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home" data-i18n="home">Home</a>
+            <a href="#prediction" data-i18n="diseasePrediction">Disease Prediction</a>
+            <a href="#environment" data-i18n="environmentalAnalysis">Environmental Analysis</a>
+            <a href="#leaf-disease" data-i18n="leafDetection">Leaf Detection</a>
+            <a href="#farmer-services" data-i18n="farmerServices">Farmer Services</a>
+            <a href="#about" data-i18n="about">About</a>
+            <a href="mailto:developer@gmail.com" data-i18n="contact">Contact</a>
         </div>
 
-    </footer>
+        <a href="#prediction" class="nav-button" data-i18n="getStarted">Get Started →</a>
+    </div>
+</nav>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-    <script src="disease_info.js"></script>
-    <script src="script.js"></script>
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-tag" data-i18n="heroTag">🌿 SMART AGRICULTURE TECHNOLOGY</span>
+            <h1 data-i18n="heroTitle">A Healthier Crop.<span>A Better Tomorrow.</span></h1>
+            <p data-i18n="heroDescription">Empowering farmers with intelligent crop disease prediction using soil, weather and leaf image analysis. Make informed decisions for healthier crops.</p>
+
+            <div class="hero-buttons">
+                <a href="#prediction" class="primary-button" data-i18n="predictCrop">Predict Crop Disease →</a>
+                <a href="#farmer-services" class="secondary-button" data-i18n="exploreServices">Explore Farmer Services</a>
+            </div>
+
+            <div class="hero-features">
+                <span data-i18n="easyToUse">✓ Easy to use</span>
+                <span data-i18n="aiPowered">✓ AI-powered analysis</span>
+                <span data-i18n="farmerFriendly">✓ Farmer-friendly</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image">
+                <div class="hero-slideshow">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Green agricultural fields" class="slide slide-1" fetchpriority="high">
+                    <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1200&q=85" alt="Golden agricultural landscape" class="slide slide-2" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85" alt="Agricultural farming" class="slide slide-3" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=85" alt="Rural farmland" class="slide slide-4" loading="lazy">
+                </div>
+
+                <div class="image-overlay">
+                    <span>🌾</span>
+                    <div>
+                        <strong data-i18n="smartFarming">Smart Farming</strong>
+                        <p data-i18n="healthierAgriculture">Technology for healthier agriculture</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-card">
+                <span class="floating-icon">🌱</span>
+                <div>
+                    <strong data-i18n="growSmarter">Grow Smarter</strong>
+                    <p data-i18n="protectCrops">Protect your crops</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section" aria-label="AgriVision features">
+    <div class="features-container">
+        <div class="feature-card">
+            <span>🌦️</span>
+            <h3 data-i18n="weatherAnalysis">Weather Analysis</h3>
+            <p data-i18n="weatherDescription">Analyze environmental conditions that may affect crop health.</p>
+        </div>
+        <div class="feature-card">
+            <span>🧪</span>
+            <h3 data-i18n="soilInsights">Soil Insights</h3>
+            <p data-i18n="soilDescription">Use soil properties and nutrient information for analysis.</p>
+        </div>
+        <div class="feature-card">
+            <span>🤖</span>
+            <h3 data-i18n="aiPrediction">AI Prediction</h3>
+            <p data-i18n="aiDescription">Get possible crop disease predictions using machine learning.</p>
+        </div>
+        <div class="feature-card">
+            <span>🍃</span>
+            <h3 data-i18n="leafDiseaseDetection">Leaf Disease Detection</h3>
+            <p data-i18n="leafDescription">Identify possible plant diseases from uploaded leaf images.</p>
+        </div>
+    </div>
+</section>
+
+<section class="prediction-section" id="prediction">
+    <div class="section-heading">
+        <span class="section-tag" data-i18n="cropAssistant">CROP HEALTH ASSISTANT</span>
+        <h2 data-i18n="checkCropHealth">Check Your Crop Health</h2>
+        <p data-i18n="analysisDescription">Choose an analysis method below to explore possible crop diseases using artificial intelligence.</p>
+    </div>
+
+    <div class="prediction-container">
+        <div class="prediction-tabs">
+            <a href="#environment" class="prediction-tab active" data-target="environment" aria-selected="true" data-i18n="environmentalPrediction">🌦️ Environmental Prediction</a>
+            <a href="#leaf-disease" class="prediction-tab" data-target="leaf-disease" aria-selected="false" data-i18n="leafImageDetection">🍃 Leaf Image Detection</a>
+        </div>
+
+        <section class="input-section" id="environment">
+            <div class="form-header">
+                <div>
+                    <h3 data-i18n="environmentalDiseasePrediction">Environmental Disease Prediction</h3>
+                    <p data-i18n="randomForestDescription">Analyze soil and weather conditions using the Random Forest model.</p>
+                </div>
+                <span class="form-icon">🌿</span>
+            </div>
+
+            <form id="predictionForm">
+                <div class="input-section">
+                    <h4 data-i18n="cropDetails">🌾 Crop Details</h4>
+                    <label for="crop" data-i18n="selectCrop">Select your crop</label>
+                    <select id="crop" name="crop" required>
+                        <option value="" data-i18n="chooseCrop">Choose your crop</option>
+                        <option value="Rice" data-i18n="rice">Rice</option>
+                        <option value="Maize" data-i18n="maize">Maize</option>
+                        <option value="Potato" data-i18n="potato">Potato</option>
+                        <option value="Sugarcane" data-i18n="sugarcane">Sugarcane</option>
+                        <option value="Tomato" data-i18n="tomato">Tomato</option>
+                        <option value="Wheat" data-i18n="wheat">Wheat</option>
+                    </select>
+                </div>
+
+                <div class="input-section">
+                    <h4 data-i18n="soilInformation">🧪 Soil Information</h4>
+                    <p class="section-description" data-i18n="soilMeasurements">Enter the nutrient and soil measurements.</p>
+                    <div id="soilFields" class="input-grid"></div>
+                </div>
+
+                <div class="input-section">
+                    <h4 data-i18n="weatherInformation">🌦️ Weather Information</h4>
+                    <p class="section-description" data-i18n="weatherMeasurements">Enter the weather and environmental measurements.</p>
+                    <div id="weatherFields" class="input-grid"></div>
+                </div>
+
+                <div class="form-note">
+                    <span>💡</span>
+                    <p data-i18n="measurementNote">Please enter measurements in the appropriate units. Incorrect values may affect the prediction.</p>
+                </div>
+
+                <button type="submit" id="predictButton" class="primary-button">
+                    <span data-i18n="analyzeCropHealth">Analyze Crop Health</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div id="result" class="result-container" aria-live="polite" aria-atomic="true"></div>
+
+            <div class="pdf-report-actions">
+                <div class="pdf-action-buttons">
+                    <button type="button" id="downloadReportButton" class="primary-button" hidden disabled data-i18n="downloadReport">Download Combined PDF Report ↓</button>
+                    <button type="button" id="shareReportButton" class="secondary-button" hidden disabled data-i18n="sharePDF">Share PDF ↗</button>
+                </div>
+                <p data-i18n="combinedReportNote">Complete both predictions to download or share your combined AgriVision report.</p>
+            </div>
+        </section>
+
+        <section class="input-section leaf-section" id="leaf-disease" hidden>
+            <div class="form-header">
+                <div>
+                    <h3 data-i18n="leafDiseaseDetection">Leaf Disease Detection</h3>
+                    <p data-i18n="cnnDescription">Upload a clear leaf image to identify possible diseases using the CNN model.</p>
+                </div>
+                <span class="form-icon">🍃</span>
+            </div>
+
+            <form id="imageForm">
+                <div class="upload-area" id="uploadArea">
+                    <label for="leafImage" class="upload-label">
+                        <span class="upload-icon">↑</span>
+                        <h3 data-i18n="uploadLeafImage">Upload Leaf Image</h3>
+                        <p data-i18n="uploadInstructions">Drag and drop your image here or click to browse.</p>
+                        <span class="upload-format" data-i18n="supportedFormats">Supported formats: JPG, JPEG, PNG</span>
+                        <span class="upload-format" data-i18n="maximumSize">Maximum file size: 5 MB</span>
+                    </label>
+
+                    <input type="file" id="leafImage" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+
+                    <div class="image-preview-container">
+                        <img id="imagePreview" alt="Uploaded leaf image preview">
+                        <button type="button" id="removeImageButton" class="remove-image" hidden data-i18n="removeImage">Remove Image</button>
+                    </div>
+                </div>
+
+                <div class="form-note">
+                    <span>💡</span>
+                    <p data-i18n="imageQualityNote">For better results, upload a clear image of the affected leaf with good lighting.</p>
+                </div>
+
+                <button type="submit" id="imagePredictButton" class="primary-button">
+                    <span data-i18n="detectLeafDisease">Detect Leaf Disease</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div id="imageResult" class="result-container" aria-live="polite" aria-atomic="true"></div>
+        </section>
+    </div>
+</section>
+
+
+<section class="farmer-services" id="farmer-services">
+    <div class="section-heading">
+        <span class="section-tag" data-i18n="farmerSupport">FARMER SUPPORT & RESOURCES</span>
+        <h2 data-i18n="governmentSchemes">Farmer Services & Government Schemes</h2>
+        <p data-i18n="governmentDescription">Explore useful agriculture schemes, farming resources and official government services in one place.</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">🌾</div>
+            <h3>PM-KISAN</h3>
+            <p data-i18n="pmKisanDescription">Explore farmer registration, e-KYC, beneficiary information and payment status.</p>
+            <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🛡️</div>
+            <h3 data-i18n="pmFasal">PM Fasal Bima Yojana</h3>
+            <p data-i18n="pmFasalDescription">Explore crop insurance services, application information and claim-related assistance.</p>
+            <a href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal →</a>
+            <p class="helpline-label" data-i18n="insuranceHelpline">Crop insurance helpline</p>
+            <p class="helpline-number">14447</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌱</div>
+            <h3 data-i18n="soilHealthCard">Soil Health Card</h3>
+            <p data-i18n="soilCardDescription">Explore soil testing information, nutrient recommendations and soil health services.</p>
+            <a href="https://soilhealth.dac.gov.in/home" target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👨‍🌾</div>
+            <h3 data-i18n="farmerPortal">Farmer Portal</h3>
+            <p data-i18n="farmerPortalDescription">Find agriculture-related information, schemes and useful resources for farmers.</p>
+            <a href="https://farmer.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>mKisan Portal</h3>
+            <p data-i18n="mkisanDescription">Explore mobile-based agriculture information and advisory services for farmers.</p>
+            <a href="https://mkisan.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="visitPortal">Visit Official Portal →</a>
+        </div>
+    </div>
+
+    <div class="services-disclaimer">
+        <strong data-i18n="importantInformation">Important Information</strong>
+        <p data-i18n="servicesDisclaimer">AgriVision is an independent educational project. It is not affiliated with or endorsed by any government department. Government schemes, eligibility and services are managed by their respective authorities. Please verify the latest information on official portals.</p>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <a href="#home" class="brand footer-brand">
+            <span class="brand-icon">🌱</span>
+            <span>Agri<span class="brand-highlight">Vision</span></span>
+        </a>
+        <p data-i18n="footerTagline">Growing a smarter and healthier agricultural future.</p>
+        <div class="footer-divider"></div>
+        <p class="copyright">© 2026 AgriVision. All Rights Reserved.</p>
+        <p class="footer-small" data-i18n="predictionDisclaimer">AI-generated predictions are estimates and should not replace expert agricultural advice.</p>
+        <p class="footer-small" data-i18n="independentProject">AgriVision is an independent project and is not an official government website.</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="disease_info.js"></script>
+<script src="script.js"></script>
 
 </body>
-
 </html>
