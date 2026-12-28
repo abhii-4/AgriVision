@@ -1,3 +1,15 @@
+const currentHost = window.location.hostname;
+const isLocalHost =
+    currentHost === "" ||
+    currentHost === "localhost" ||
+    currentHost === "127.0.0.1" ||
+    /^192\.168\./.test(currentHost) ||
+    /^10\./.test(currentHost) ||
+    /^172\.(1[6-9]|2[0-9]|3[01])\./.test(currentHost);
+
+const API_BASE_URL = isLocalHost
+    ? `http://${currentHost === "" || currentHost === "localhost" || currentHost === "127.0.0.1" ? "127.0.0.1" : currentHost}:5000`
+    : "https://agrivision-backend-3lyu.onrender.com";
 
 const soilFields = document.getElementById("soilFields");
 const weatherFields = document.getElementById("weatherFields");
@@ -14,50 +26,57 @@ const removeImageButton = document.getElementById("removeImageButton");
 const uploadArea = document.querySelector(".upload-area");
 
 const downloadReportButton = document.getElementById("downloadReportButton");
+const shareReportButton = document.getElementById("shareReportButton");
 const pdfReportActions = document.querySelector(".pdf-report-actions");
 const predictionContainer = document.querySelector(".prediction-container");
 
 const navbar = document.querySelector(".navbar");
-const navContainer = document.querySelector(".nav-container");
-const navLinks = document.querySelector(".nav-links");
+const navMenuToggle = document.getElementById("navMenuToggle");
+const navLinks = document.getElementById("navLinks");
 
-if (navbar && navContainer && navLinks) {
-    const menuButton = document.createElement("button");
+function closeMobileMenu() {
+    if (!navLinks || !navMenuToggle) return;
 
-    menuButton.type = "button";
-    menuButton.className = "mobile-menu-toggle";
-    menuButton.innerHTML = "⋮";
-    menuButton.setAttribute("aria-label", "Toggle navigation menu");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-controls", "mobileNavigation");
+    navLinks.classList.remove("mobile-menu-open");
+    navMenuToggle.setAttribute("aria-expanded", "false");
+    navMenuToggle.setAttribute("aria-label", "Open navigation menu");
+}
 
-    navLinks.id = "mobileNavigation";
+if (navbar && navMenuToggle && navLinks) {
+    navMenuToggle.addEventListener("click", function(event) {
+        event.stopPropagation();
 
-    navContainer.insertBefore(menuButton, navLinks);
-
-    menuButton.addEventListener("click", function() {
         const isOpen = navLinks.classList.toggle("mobile-menu-open");
-        menuButton.setAttribute("aria-expanded", String(isOpen));
+
+        navMenuToggle.setAttribute("aria-expanded", String(isOpen));
+        navMenuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function() {
-            navLinks.classList.remove("mobile-menu-open");
-            menuButton.setAttribute("aria-expanded", "false");
-        });
+        link.addEventListener("click", closeMobileMenu);
     });
 
     document.addEventListener("click", function(event) {
-        if (!navbar.contains(event.target)) {
-            navLinks.classList.remove("mobile-menu-open");
-            menuButton.setAttribute("aria-expanded", "false");
+        if (
+            !navbar.contains(event.target) &&
+            !navMenuToggle.contains(event.target)
+        ) {
+            closeMobileMenu();
         }
     });
 
     document.addEventListener("keydown", function(event) {
         if (event.key === "Escape") {
-            navLinks.classList.remove("mobile-menu-open");
-            menuButton.setAttribute("aria-expanded", "false");
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener("resize", function() {
+        if (window.innerWidth > 850) {
+            closeMobileMenu();
         }
     });
 }
@@ -86,22 +105,6 @@ const features = [...soilFeatures, ...weatherFeatures];
 let environmentalReportData = null;
 let leafReportData = null;
 let currentImageURL = null;
-let shareReportButton = null;
-
-if (downloadReportButton) {
-    shareReportButton = document.createElement("button");
-    shareReportButton.id = "shareReportButton";
-    shareReportButton.type = "button";
-    shareReportButton.textContent = "Share PDF ↗";
-    shareReportButton.className = downloadReportButton.className;
-    shareReportButton.hidden = true;
-    shareReportButton.disabled = true;
-
-    downloadReportButton.insertAdjacentElement(
-        "afterend",
-        shareReportButton
-    );
-}
 
 function generateInputs(featureList, container) {
     if (!container) return;
@@ -363,7 +366,7 @@ if (predictionForm) {
 
         try {
             const response = await fetch(
-                "https://agrivision-backend-3lyu.onrender.com/predict",
+                `${API_BASE_URL}/predict`,
                 {
                     method: "POST",
                     headers: {
@@ -585,7 +588,7 @@ if (imagePredictButton && leafImage && imageResult) {
 
             try {
                 const response = await fetch(
-                    "https://agrivision-backend-3lyu.onrender.com/predict-image",
+                    `${API_BASE_URL}/predict-image`,
                     {
                         method: "POST",
                         body: formData
@@ -1076,14 +1079,4 @@ if (downloadReportButton) {
 
 if (shareReportButton) {
     shareReportButton.addEventListener("click", sharePDFReport);
-}
-
-function updateReportButton() {
-    const hasReport = Boolean(environmentalPrediction || imagePrediction);
-
-    downloadReportButton.hidden = !hasReport;
-    downloadReportButton.disabled = !hasReport;
-
-    shareReportButton.hidden = !hasReport;
-    shareReportButton.disabled = !hasReport;
 }

@@ -1358,106 +1358,41 @@ select:focus-visible {
     }
 }
 
-.pdf-report-actions {
-    margin-top: 25px;
-    text-align: center;
-}
-
-.pdf-report-actions button {
-    width: 100%;
-    justify-content: center;
-    gap: 10px;
-}
-
-.pdf-report-actions p {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.pdf-report-actions[hidden],
-#downloadReportButton[hidden] {
-    display: none !important;
-}
-
-
-
-.mobile-menu-toggle {
-    display: none;
-    border: none;
-    background: transparent;
-    color: var(--green);
-    font-size: 30px;
-    cursor: pointer;
-    padding: 5px 12px;
-    line-height: 1;
-}
 
 .pdf-report-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 18px;
+    margin-top: 25px;
+    text-align: center;
 }
 
 .pdf-report-actions button {
+    display: inline-flex;
     flex: 1 1 220px;
     width: auto;
     min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
 }
 
 .pdf-report-actions p {
     flex-basis: 100%;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
     text-align: center;
 }
 
-@media (max-width: 850px) {
-    .nav-container {
-        position: relative;
-        flex-wrap: wrap;
-    }
-
-    .mobile-menu-toggle {
-        display: block;
-        margin-left: auto;
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        order: 3;
-        padding: 12px 0;
-        gap: 0;
-        background: var(--white);
-    }
-
-    .nav-links.mobile-menu-open {
-        display: flex;
-    }
-
-    .nav-links a {
-        display: block;
-        width: 100%;
-        padding: 12px 16px;
-    }
-
-    .nav-button {
-        display: none;
-    }
-
-    .pdf-report-actions {
-        flex-direction: column;
-    }
-
-    .pdf-report-actions button {
-        width: 100%;
-        flex: 1 1 auto;
-    }
-}
+.pdf-report-actions[hidden],
+.pdf-report-actions button[hidden],
+#downloadReportButton[hidden],
 #shareReportButton[hidden] {
     display: none !important;
 }
@@ -1466,4 +1401,116 @@ select:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-} 
+}
+
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-left: auto;
+    z-index: 1001;
+}
+
+@media (max-width: 850px) {
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex !important;
+    }
+
+    .nav-links {
+        display: none !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        order: 3;
+        gap: 0;
+        padding: 10px 0;
+        margin: 0;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.mobile-menu-open {
+        display: flex !important;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 13px 16px;
+    }
+
+    .nav-button {
+        display: none !important;
+    }
+
+    .pdf-report-actions {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .pdf-report-actions button {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .pdf-report-actions p {
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .mobile-menu-toggle {
+        font-size: 28px;
+        padding: 8px 10px;
+    }
+
+    .nav-links a {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+}
+.nav-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .nav-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.mobile-menu-open {
+        display: flex;
+    }
+}    
+#shareReportButton {
+    background: var(--green, #17623a);
+    color: #ffffff;
+    border: 1px solid var(--green, #17623a);
+}
+
+#shareReportButton:hover {
+    background: var(--dark-green, #10452a);
+}
