@@ -1,4 +1,4 @@
-
+import time
 import os
 import json
 import logging
@@ -62,6 +62,11 @@ with open(
 ) as f:
     class_names = json.load(f)
 
+if not isinstance(class_names, list) or len(class_names) != 15:
+    raise ValueError("class_names.json must contain exactly 15 class names.")
+
+if len(set(class_names)) != len(class_names):
+    raise ValueError("class_names.json contains duplicate class names.")
 
 crop_features = [
     feature for feature in model_features
@@ -146,10 +151,9 @@ def load_tensorflow_model(filename):
     return loaded_model
 
 
-def release_tensorflow_model(model):
+def clear_tensorflow_session():
     import tensorflow as tf
 
-    del model
     tf.keras.backend.clear_session()
     gc.collect()
 
@@ -171,6 +175,12 @@ cnn_disease_mapping = {
     "Tomato__Tomato_mosaic_virus": "Mosaic Virus",
     "Tomato_healthy": "Healthy"
 }
+
+missing_mappings = set(class_names) - set(cnn_disease_mapping)
+if missing_mappings:
+    raise ValueError(
+        "Missing disease-name mappings for: " + ", ".join(sorted(missing_mappings))
+    )
 
 
 disease_information = {
@@ -545,12 +555,16 @@ def predict_image():
                     leaf_image,
                     dtype=np.float32
                 ) / 255.0
+                logging.info("Leaf image size: %s", leaf_image.size)
+                logging.info("Leaf array range: min=%s max=%s", leaf_array.min(), leaf_array.max())
+                logging.info("Leaf array shape: %s", leaf_array.shape)
 
                 leaf_array = np.expand_dims(
                     leaf_array,
                     axis=0
                 )
-
+                start_time = time.time()
+                logging.info("Starting leaf detection")
                 leaf_detector = load_tensorflow_model(
                     "leaf_detector.keras"
                 )
@@ -561,16 +575,17 @@ def predict_image():
                         verbose=0
                     )[0][0]
                 )
+                logging.info("Leaf detection time: %.2f seconds", time.time() - start_time)
+                logging.info("Leaf detector score: %s", leaf_score)
 
             finally:
-                if leaf_detector is not None:
-                    release_tensorflow_model(leaf_detector)
-                    leaf_detector = None
+                leaf_detector = None
+                clear_tensorflow_session()
 
                 del leaf_array
                 gc.collect()
 
-            if leaf_score < 0.5:
+            if leaf_score < 0.3:
                 return jsonify({
                     "success": False,
                     "error": "No leaf detected. Please upload a clear plant leaf image.",
@@ -593,15 +608,38 @@ def predict_image():
                     image_array,
                     axis=0
                 )
-
+                start_time = time.time()
+                logging.info("Starting disease classification")
                 cnn_model = load_tensorflow_model(
                     "plant_disease_cnn.keras"
                 )
 
-                predictions = cnn_model.predict(
-                    image_array,
-                    verbose=0
-                )[0]
+                output_shape = cnn_model.output_shape
+                if isinstance(output_shape, list):
+                    raise ValueError("Disease CNN must have a single output.")
+
+                if output_shape[-1] != len(class_names):
+                    raise ValueError(
+                        f"Disease CNN has {output_shape[-1]} outputs, "
+                        f"but class_names.json contains {len(class_names)} classes."
+                    )
+
+                predictions = np.asarray(
+                    cnn_model.predict(image_array, verbose=0)[0],
+                    dtype=np.float64
+                )
+                logging.info("Disease classification time: %.2f seconds", time.time() - start_time)
+                logging.info("CNN output: %s", predictions.tolist())
+                logging.info("Class names: %s", class_names)
+                logging.info("Predicted index: %s", int(np.argmax(predictions)))
+                predicted_index = int(np.argmax(predictions))
+                predicted_class = class_names[predicted_index]
+
+                if predictions.ndim != 1 or len(predictions) != len(class_names):
+                    raise ValueError("Disease CNN returned an unexpected prediction shape.")
+
+                if not np.all(np.isfinite(predictions)):
+                    raise ValueError("Disease CNN returned non-finite predictions.")
 
                 predicted_index = int(
                     np.argmax(predictions)
@@ -658,9 +696,8 @@ def predict_image():
                 }
 
             finally:
-                if cnn_model is not None:
-                    release_tensorflow_model(cnn_model)
-                    cnn_model = None
+                cnn_model = None
+                clear_tensorflow_session()
 
                 del image_array
                 del disease_image
@@ -674,7 +711,7 @@ def predict_image():
         return jsonify({
             "success": False,
             "error": "Unable to process the image."
-        }), 400
+        }), 500
 
 
 if __name__ == "__main__":

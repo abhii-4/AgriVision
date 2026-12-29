@@ -135,7 +135,7 @@ const translations = {
         soilCardDescription: "Explore soil testing information, nutrient recommendations and soil health services.",
         farmerPortal: "Farmer Portal",
         farmerPortalDescription: "Find agriculture-related information, schemes and useful resources for farmers.",
-        mkisanPortal: "mKisan Portal", mkisanDescription: "Explore mobile-based agriculture information and advisory services for farmers.",
+        mkisanDescription: "Explore mobile-based agriculture information and advisory services for farmers.",
         importantInformation: "Important Information",
         servicesDisclaimer: "AgriVision is an independent educational project. It is not affiliated with or endorsed by any government department. Government schemes, eligibility and services are managed by their respective authorities. Please verify the latest information on official portals.",
         aboutAgrivision: "ABOUT AGRIVISION",
@@ -251,7 +251,7 @@ const translations = {
         soilCardDescription: "मिट्टी परीक्षण और पोषक तत्वों की सिफारिशों की जानकारी प्राप्त करें।",
         farmerPortal: "किसान पोर्टल",
         farmerPortalDescription: "किसानों के लिए कृषि संबंधी जानकारी और योजनाएँ देखें।",
-        mkisanPortal: "एम-किसान पोर्टल", mkisanDescription: "किसानों के लिए मोबाइल आधारित कृषि जानकारी और सलाह सेवाएँ देखें।",
+        mkisanDescription: "किसानों के लिए मोबाइल आधारित कृषि जानकारी और सलाह सेवाएँ देखें।",
         importantInformation: "महत्वपूर्ण जानकारी",
         servicesDisclaimer: "AgriVision एक स्वतंत्र शैक्षिक परियोजना है। यह किसी सरकारी विभाग से संबद्ध नहीं है। सरकारी योजनाओं और सेवाओं की जानकारी के लिए आधिकारिक पोर्टल देखें।",
         aboutAgrivision: "AGRIVISION के बारे में",
@@ -336,7 +336,7 @@ const translations = {
         soilCardDescription: "ମାଟି ପରୀକ୍ଷା ଓ ପୋଷକ ତତ୍ତ୍ୱ ସୁପାରିଶ ବିଷୟରେ ଜାଣନ୍ତୁ।",
         farmerPortal: "କୃଷକ ପୋର୍ଟାଲ୍",
         farmerPortalDescription: "କୃଷକଙ୍କ ପାଇଁ କୃଷି ସୂଚନା ଓ ଯୋଜନା ଦେଖନ୍ତୁ।",
-        mkisanPortal: "ଏମ୍-କିସାନ୍ ପୋର୍ଟାଲ୍", mkisanDescription: "କୃଷକଙ୍କ ପାଇଁ ମୋବାଇଲ୍ ଆଧାରିତ କୃଷି ସୂଚନା ଓ ପରାମର୍ଶ ପାଆନ୍ତୁ।",
+        mkisanDescription: "କୃଷକଙ୍କ ପାଇଁ ମୋବାଇଲ୍ ଆଧାରିତ କୃଷି ସୂଚନା ଓ ପରାମର୍ଶ ପାଆନ୍ତୁ।",
         importantInformation: "ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୂଚନା",
         servicesDisclaimer: "AgriVision ଏକ ସ୍ୱାଧୀନ ଶିକ୍ଷାମୂଳକ ପ୍ରକଳ୍ପ। ଏହା କୌଣସି ସରକାରୀ ବିଭାଗ ସହିତ ଜଡ଼ିତ ନୁହେଁ। ସରକାରୀ ଯୋଜନା ଓ ସେବା ପାଇଁ ଅଧିକାରିକ ପୋର୍ଟାଲ୍ ଯାଞ୍ଚ କରନ୍ତୁ।",
         aboutAgrivision: "AGRIVISION ବିଷୟରେ",
@@ -424,7 +424,7 @@ const additionalTranslations = {
         soilCardDescription: "মাটি পরীক্ষা ও পুষ্টি উপাদানের সুপারিশ সম্পর্কে জানুন।",
         farmerPortal: "কৃষক পোর্টাল",
         farmerPortalDescription: "কৃষকদের জন্য কৃষি তথ্য এবং প্রকল্প খুঁজুন।",
-        mkisanPortal: "এম-কিষাণ পোর্টাল", mkisanDescription: "কৃষকদের জন্য মোবাইলভিত্তিক কৃষি তথ্য ও পরামর্শ পরিষেবা দেখুন।",
+        mkisanDescription: "কৃষকদের জন্য মোবাইলভিত্তিক কৃষি তথ্য ও পরামর্শ পরিষেবা দেখুন।",
         importantInformation: "গুরুত্বপূর্ণ তথ্য",
         servicesDisclaimer: "AgriVision একটি স্বাধীন শিক্ষামূলক প্রকল্প। এটি কোনো সরকারি বিভাগের সঙ্গে যুক্ত নয়। সরকারি প্রকল্প ও পরিষেবার সর্বশেষ তথ্য সরকারি পোর্টালে যাচাই করুন।",
         aboutAgrivision: "AGRIVISION সম্পর্কে",
@@ -509,7 +509,7 @@ const additionalTranslations = {
         soilCardDescription: "જમીન પરીક્ષણ અને પોષક તત્વોની ભલામણ વિશે જાણો.",
         farmerPortal: "ખેડૂત પોર્ટલ",
         farmerPortalDescription: "ખેડૂતો માટે કૃષિ માહિતી અને યોજનાઓ શોધો.",
-        mkisanPortal: "એમ-કિસાન પોર્ટલ", mkisanDescription: "ખેડૂતો માટે મોબાઇલ આધારિત કૃષિ માહિતી અને સલાહ સેવાઓ જુઓ.",
+        mkisanDescription: "ખેડૂતો માટે મોબાઇલ આધારિત કૃષિ માહિતી અને સલાહ સેવાઓ જુઓ.",
         importantInformation: "મહત્વપૂર્ણ માહિતી",
         servicesDisclaimer: "AgriVision એક સ્વતંત્ર શૈક્ષણિક પ્રોજેક્ટ છે. તે કોઈ સરકારી વિભાગ સાથે જોડાયેલો નથી. સરકારી યોજનાઓની માહિતી સત્તાવાર પોર્ટલ પર તપાસો.",
         aboutAgrivision: "AGRIVISION વિશે",
@@ -594,7 +594,7 @@ const additionalTranslations = {
         soilCardDescription: "माती परीक्षण आणि पोषक घटकांच्या शिफारशींची माहिती मिळवा.",
         farmerPortal: "शेतकरी पोर्टल",
         farmerPortalDescription: "शेतकऱ्यांसाठी कृषी माहिती आणि योजना शोधा.",
-        mkisanPortal: "एम-किसान पोर्टल", mkisanDescription: "शेतकऱ्यांसाठी मोबाइल आधारित कृषी माहिती आणि सल्ला सेवा पहा.",
+        mkisanDescription: "शेतकऱ्यांसाठी मोबाइल आधारित कृषी माहिती आणि सल्ला सेवा पहा.",
         importantInformation: "महत्त्वाची माहिती",
         servicesDisclaimer: "AgriVision हा स्वतंत्र शैक्षणिक प्रकल्प आहे. तो कोणत्याही सरकारी विभागाशी संबंधित नाही. सरकारी योजनांची माहिती अधिकृत पोर्टलवर तपासा.",
         aboutAgrivision: "AGRIVISION बद्दल",
@@ -679,7 +679,7 @@ const additionalTranslations = {
         soilCardDescription: "ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਪੌਸ਼ਟਿਕ ਤੱਤਾਂ ਦੀ ਸਿਫਾਰਸ਼ ਬਾਰੇ ਜਾਣੋ।",
         farmerPortal: "ਕਿਸਾਨ ਪੋਰਟਲ",
         farmerPortalDescription: "ਕਿਸਾਨਾਂ ਲਈ ਖੇਤੀਬਾੜੀ ਜਾਣਕਾਰੀ ਅਤੇ ਯੋਜਨਾਵਾਂ ਲੱਭੋ।",
-        mkisanPortal: "ਐਮ-ਕਿਸਾਨ ਪੋਰਟਲ", mkisanDescription: "ਕਿਸਾਨਾਂ ਲਈ ਮੋਬਾਈਲ ਅਧਾਰਿਤ ਖੇਤੀਬਾੜੀ ਜਾਣਕਾਰੀ ਅਤੇ ਸਲਾਹ ਸੇਵਾਵਾਂ ਵੇਖੋ।",
+        mkisanDescription: "ਕਿਸਾਨਾਂ ਲਈ ਮੋਬਾਈਲ ਅਧਾਰਿਤ ਖੇਤੀਬਾੜੀ ਜਾਣਕਾਰੀ ਅਤੇ ਸਲਾਹ ਸੇਵਾਵਾਂ ਵੇਖੋ।",
         importantInformation: "ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ",
         servicesDisclaimer: "AgriVision ਇੱਕ ਸੁਤੰਤਰ ਵਿਦਿਅਕ ਪ੍ਰੋਜੈਕਟ ਹੈ। ਇਹ ਕਿਸੇ ਸਰਕਾਰੀ ਵਿਭਾਗ ਨਾਲ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ। ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਦੀ ਜਾਣਕਾਰੀ ਅਧਿਕਾਰਤ ਪੋਰਟਲ 'ਤੇ ਜਾਂਚੋ।",
         aboutAgrivision: "AGRIVISION ਬਾਰੇ",
@@ -764,7 +764,7 @@ const additionalTranslations = {
         soilCardDescription: "నేల పరీక్ష మరియు పోషకాల సిఫార్సుల గురించి తెలుసుకోండి.",
         farmerPortal: "రైతు పోర్టల్",
         farmerPortalDescription: "రైతుల కోసం వ్యవసాయ సమాచారం మరియు పథకాలను కనుగొనండి.",
-        mkisanPortal: "ఎం-కిసాన్ పోర్టల్", mkisanDescription: "రైతుల కోసం మొబైల్ ఆధారిత వ్యవసాయ సమాచారం మరియు సలహా సేవలను చూడండి.",
+        mkisanDescription: "రైతుల కోసం మొబైల్ ఆధారిత వ్యవసాయ సమాచారం మరియు సలహా సేవలను చూడండి.",
         importantInformation: "ముఖ్యమైన సమాచారం",
         servicesDisclaimer: "AgriVision ఒక స్వతంత్ర విద్యా ప్రాజెక్ట్. ఇది ఏ ప్రభుత్వ శాఖతోనూ అనుబంధించబడలేదు. ప్రభుత్వ పథకాల తాజా సమాచారాన్ని అధికారిక పోర్టల్‌లో తనిఖీ చేయండి.",
         aboutAgrivision: "AGRIVISION గురించి",
@@ -849,7 +849,7 @@ const additionalTranslations = {
         soilCardDescription: "மண் பரிசோதனை மற்றும் ஊட்டச்சத்து பரிந்துரைகளைப் பற்றி அறியுங்கள்.",
         farmerPortal: "விவசாயி இணையதளம்",
         farmerPortalDescription: "விவசாயிகளுக்கான வேளாண் தகவல்கள் மற்றும் திட்டங்களைக் கண்டறியுங்கள்.",
-        mkisanPortal: "எம்-கிசான் இணையதளம்", mkisanDescription: "விவசாயிகளுக்கான கைப்பேசி வேளாண் தகவல் மற்றும் ஆலோசனை சேவைகளைப் பார்க்கவும்.",
+        mkisanDescription: "விவசாயிகளுக்கான கைப்பேசி வேளாண் தகவல் மற்றும் ஆலோசனை சேவைகளைப் பார்க்கவும்.",
         importantInformation: "முக்கியமான தகவல்",
         servicesDisclaimer: "AgriVision ஒரு சுயாதீன கல்வித் திட்டமாகும். இது எந்த அரசு துறையுடனும் இணைக்கப்படவில்லை. அரசு திட்டங்களின் சமீபத்திய தகவல்களை அதிகாரப்பூர்வ இணையதளங்களில் சரிபார்க்கவும்.",
         aboutAgrivision: "AGRIVISION பற்றி",
@@ -1101,100 +1101,11 @@ function addInformationSection(container, title, items) {
 
     items.forEach(item => {
         const li = document.createElement("li");
-        li.textContent = translateDiseaseContent(item);
+        li.textContent = item;
         list.appendChild(li);
     });
 
     container.append(heading, list);
-}
-
-const diseaseContentTranslations = {
-    hi: {
-        "a destructive caterpillar pest that commonly attacks maize.": "मक्का की फसल पर हमला करने वाला एक विनाशकारी इल्ली कीट।",
-        "holes in leaves": "पत्तियों में छेद होना",
-        "window-pane feeding damage": "पत्तियों की ऊपरी परत खुरचने से पारदर्शी खिड़की जैसे निशान बनना",
-        "damage inside the whorl": "पौधे की पत्तियों के बीच के कुंडलित भाग में नुकसान",
-        "fall armyworm larvae feeding on plants": "फॉल आर्मीवर्म की इल्लियों द्वारा पौधों को खाना",
-        "scout fields regularly": "खेतों की नियमित निगरानी करें",
-        "use integrated pest management": "एकीकृत कीट प्रबंधन अपनाएँ",
-        "conserve natural enemies": "कीटों के प्राकृतिक शत्रुओं का संरक्षण करें"
-    },
-    or: {
-        "a destructive caterpillar pest that commonly attacks maize.": "ମକା ଫସଲକୁ ସାଧାରଣତଃ ଆକ୍ରମଣ କରୁଥିବା ଏକ କ୍ଷତିକାରକ ଶୂକ ପୋକ।",
-        "holes in leaves": "ପତ୍ରରେ ଛିଦ୍ର ହେବା",
-        "window-pane feeding damage": "ପତ୍ରର ଉପରିଭାଗ ଖାଇବା ଯୋଗୁଁ କାଚ ଭଳି ସ୍ୱଚ୍ଛ ଦାଗ ହେବା",
-        "damage inside the whorl": "ପତ୍ରର ଗୁଡ଼ା ଭିତର ଭାଗରେ କ୍ଷତି",
-        "fall armyworm larvae feeding on plants": "ଫଲ୍ ଆର୍ମିୱର୍ମ ଶୂକ ଗଛକୁ ଖାଇବା",
-        "scout fields regularly": "ନିୟମିତ ଭାବେ କ୍ଷେତ ଯାଞ୍ଚ କରନ୍ତୁ",
-        "use integrated pest management": "ସମନ୍ୱିତ କୀଟ ପରିଚାଳନା ପଦ୍ଧତି ଅନୁସରଣ କରନ୍ତୁ",
-        "conserve natural enemies": "କୀଟମାନଙ୍କର ପ୍ରାକୃତିକ ଶତ୍ରୁମାନଙ୍କୁ ସୁରକ୍ଷା କରନ୍ତୁ"
-    },
-    bn: {
-        "a destructive caterpillar pest that commonly attacks maize.": "ভুট্টা ফসলে আক্রমণকারী একটি ক্ষতিকর শুঁয়োপোকা পোকা।",
-        "holes in leaves": "পাতায় ছিদ্র হওয়া",
-        "window-pane feeding damage": "পাতার উপরিভাগ খেয়ে স্বচ্ছ জানালার মতো দাগ তৈরি হওয়া",
-        "damage inside the whorl": "পাতার ভেতরের কুণ্ডলিত অংশে ক্ষতি",
-        "fall armyworm larvae feeding on plants": "ফল আর্মিওয়ার্মের শূককীট গাছ খেয়ে ক্ষতি করে",
-        "scout fields regularly": "নিয়মিত জমি পর্যবেক্ষণ করুন",
-        "use integrated pest management": "সমন্বিত বালাই ব্যবস্থাপনা ব্যবহার করুন",
-        "conserve natural enemies": "পোকার প্রাকৃতিক শত্রুদের সংরক্ষণ করুন"
-    },
-    gu: {
-        "a destructive caterpillar pest that commonly attacks maize.": "મકાઈના પાક પર સામાન્ય રીતે હુમલો કરતી વિનાશક ઇયળ. ",
-        "holes in leaves": "પાંદડાંમાં છિદ્રો થવા",
-        "window-pane feeding damage": "પાંદડાની ઉપરની સપાટી ખવાઈ જવાથી પારદર્શક બારી જેવા ડાઘ થવા",
-        "damage inside the whorl": "પાંદડાના વળેલા મધ્ય ભાગમાં નુકસાન",
-        "fall armyworm larvae feeding on plants": "ફોલ આર્મીવર્મની ઇયળો છોડને ખાઈને નુકસાન કરે છે",
-        "scout fields regularly": "ખેતરની નિયમિત તપાસ કરો",
-        "use integrated pest management": "સંકલિત જીવાત વ્યવસ્થાપન અપનાવો",
-        "conserve natural enemies": "જીવાતોના કુદરતી શત્રુઓનું સંરક્ષણ કરો"
-    },
-    mr: {
-        "a destructive caterpillar pest that commonly attacks maize.": "मका पिकावर सामान्यतः हल्ला करणारी नुकसानकारक अळी.",
-        "holes in leaves": "पानांवर छिद्रे पडणे",
-        "window-pane feeding damage": "पानांचा पृष्ठभाग खाल्ल्यामुळे पारदर्शक खिडकीसारखे डाग दिसणे",
-        "damage inside the whorl": "पानांच्या गुंडाळलेल्या आतील भागाचे नुकसान",
-        "fall armyworm larvae feeding on plants": "फॉल आर्मीवर्मच्या अळ्या झाडे खाऊन नुकसान करतात",
-        "scout fields regularly": "शेताची नियमित पाहणी करा",
-        "use integrated pest management": "एकात्मिक कीड व्यवस्थापन वापरा",
-        "conserve natural enemies": "किडींच्या नैसर्गिक शत्रूंचे संवर्धन करा"
-    },
-    pa: {
-        "a destructive caterpillar pest that commonly attacks maize.": "ਮੱਕੀ ਦੀ ਫਸਲ ਉੱਤੇ ਹਮਲਾ ਕਰਨ ਵਾਲੀ ਨੁਕਸਾਨਦਾਇਕ ਸੁੰਡੀ।",
-        "holes in leaves": "ਪੱਤਿਆਂ ਵਿੱਚ ਛੇਕ ਹੋਣਾ",
-        "window-pane feeding damage": "ਪੱਤੇ ਦੀ ਉੱਪਰੀ ਪਰਤ ਖਾਣ ਨਾਲ ਪਾਰਦਰਸ਼ੀ ਖਿੜਕੀ ਵਰਗੇ ਨਿਸ਼ਾਨ ਬਣਨਾ",
-        "damage inside the whorl": "ਪੱਤਿਆਂ ਦੇ ਅੰਦਰਲੇ ਵਲ੍ਹੇ ਹੋਏ ਹਿੱਸੇ ਨੂੰ ਨੁਕਸਾਨ",
-        "fall armyworm larvae feeding on plants": "ਫਾਲ ਆਰਮੀਵਰਮ ਦੀਆਂ ਸੁੰਡੀਆਂ ਪੌਦਿਆਂ ਨੂੰ ਖਾਂਦੀਆਂ ਹਨ",
-        "scout fields regularly": "ਖੇਤਾਂ ਦੀ ਨਿਯਮਿਤ ਜਾਂਚ ਕਰੋ",
-        "use integrated pest management": "ਏਕੀਕ੍ਰਿਤ ਕੀਟ ਪ੍ਰਬੰਧਨ ਅਪਣਾਓ",
-        "conserve natural enemies": "ਕੀੜਿਆਂ ਦੇ ਕੁਦਰਤੀ ਦੁਸ਼ਮਣਾਂ ਦੀ ਰੱਖਿਆ ਕਰੋ"
-    },
-    te: {
-        "a destructive caterpillar pest that commonly attacks maize.": "మొక్కజొన్న పంటపై సాధారణంగా దాడి చేసే నష్టకరమైన గొంగళి పురుగు.",
-        "holes in leaves": "ఆకులపై రంధ్రాలు ఏర్పడటం",
-        "window-pane feeding damage": "ఆకు పైపొరను తినడం వల్ల పారదర్శక కిటికీ వంటి మచ్చలు ఏర్పడటం",
-        "damage inside the whorl": "ఆకుల చుట్టల లోపలి భాగానికి నష్టం కలగడం",
-        "fall armyworm larvae feeding on plants": "ఫాల్ ఆర్మీవర్మ్ లార్వాలు మొక్కలను తిని నష్టం కలిగిస్తాయి",
-        "scout fields regularly": "పొలాలను క్రమం తప్పకుండా పరిశీలించండి",
-        "use integrated pest management": "సమగ్ర పురుగు నిర్వహణ పద్ధతులను ఉపయోగించండి",
-        "conserve natural enemies": "పురుగుల సహజ శత్రువులను సంరక్షించండి"
-    },
-    ta: {
-        "a destructive caterpillar pest that commonly attacks maize.": "மக்காச்சோளப் பயிரை பொதுவாகத் தாக்கும் தீங்கு விளைவிக்கும் புழு பூச்சி.",
-        "holes in leaves": "இலைகளில் துளைகள் ஏற்படுதல்",
-        "window-pane feeding damage": "இலையின் மேற்பரப்பைத் தின்றதால் கண்ணாடி போன்ற வெளிப்படையான தடங்கள் தோன்றுதல்",
-        "damage inside the whorl": "இலைகளின் சுருண்ட உள் பகுதியில் சேதம் ஏற்படுதல்",
-        "fall armyworm larvae feeding on plants": "பால் ஆர்மிவோர்ம் புழுக்கள் செடிகளைத் தின்று சேதப்படுத்துகின்றன",
-        "scout fields regularly": "வயல்களைத் தொடர்ந்து கண்காணிக்கவும்",
-        "use integrated pest management": "ஒருங்கிணைந்த பூச்சி மேலாண்மையைப் பயன்படுத்தவும்",
-        "conserve natural enemies": "பூச்சிகளின் இயற்கை எதிரிகளைப் பாதுகாக்கவும்"
-    }
-};
-
-function translateDiseaseContent(value) {
-    const original = String(value ?? "");
-    const normalized = original.replace(/\s+/g, " ").trim().toLowerCase();
-    return diseaseContentTranslations[currentLanguage]?.[normalized] ?? original;
 }
 
 function displayDiseaseInfo(container, info) {
@@ -1209,7 +1120,7 @@ function displayDiseaseInfo(container, info) {
     heading.textContent = translateText("aboutDisease");
 
     const description = document.createElement("p");
-    description.textContent = info.description ? translateDiseaseContent(info.description) : translateText("noDescription");
+    description.textContent = info.description || translateText("noDescription");
 
     container.append(heading, description);
 
@@ -1219,26 +1130,15 @@ function displayDiseaseInfo(container, info) {
 }
 
 const diseaseNameTranslations = {
-    hi: { "Bacterial leaf blight": "जीवाणु पत्ती झुलसा", "Brown spot": "भूरा धब्बा रोग", "Leaf blast": "पत्ती ब्लास्ट रोग", "Leaf smut": "पत्ती कंड रोग", "Healthy": "स्वस्थ", "Early blight": "अगेती झुलसा", "Late blight": "पछेती झुलसा", "Powdery mildew": "चूर्णिल आसिता", "Downy mildew": "मृदुरोमिल आसिता" },
-    or: { "Bacterial leaf blight": "ଜୀବାଣୁ ପତ୍ର ପୋଡ଼ା ରୋଗ", "Brown spot": "ବାଦାମୀ ଦାଗ ରୋଗ", "Leaf blast": "ପତ୍ର ବ୍ଲାଷ୍ଟ ରୋଗ", "Leaf smut": "ପତ୍ର କାଜଳ ରୋଗ", "Healthy": "ସୁସ୍ଥ", "Early blight": "ପ୍ରାରମ୍ଭିକ ପୋଡ଼ା ରୋଗ", "Late blight": "ବିଳମ୍ବିତ ପୋଡ଼ା ରୋଗ", "Powdery mildew": "ଚୂର୍ଣ୍ଣିଳ ରୋଗ", "Downy mildew": "ଡାଉନି ମିଲ୍ଡିଉ" },
-    bn: { "Bacterial leaf blight": "ব্যাকটেরিয়াজনিত পাতার ঝলসা", "Brown spot": "বাদামি দাগ রোগ", "Leaf blast": "পাতার ব্লাস্ট রোগ", "Leaf smut": "পাতার স্মাট রোগ", "Healthy": "সুস্থ", "Early blight": "আর্লি ব্লাইট", "Late blight": "লেট ব্লাইট", "Powdery mildew": "পাউডারি মিলডিউ", "Downy mildew": "ডাউনি মিলডিউ" },
-    gu: { "Bacterial leaf blight": "બેક્ટેરિયલ પાનનો સુકારો", "Brown spot": "ભૂરા ટપકાનો રોગ", "Leaf blast": "પાનનો બ્લાસ્ટ રોગ", "Leaf smut": "પાનનો સ્મટ રોગ", "Healthy": "તંદુરસ્ત", "Early blight": "પ્રારંભિક સુકારો", "Late blight": "મોડો સુકારો", "Powdery mildew": "પાવડરી મિલ્ડ્યુ", "Downy mildew": "ડાઉની મિલ્ડ્યુ" },
-    mr: { "Bacterial leaf blight": "जिवाणूजन्य पान करपा", "Brown spot": "तपकिरी ठिपक्यांचा रोग", "Leaf blast": "पानावरील ब्लास्ट रोग", "Leaf smut": "पानावरील स्मट रोग", "Healthy": "निरोगी", "Early blight": "अर्ली ब्लाइट", "Late blight": "लेट ब्लाइट", "Powdery mildew": "भुरी रोग", "Downy mildew": "केवडा रोग" },
-    pa: { "Bacterial leaf blight": "ਬੈਕਟੀਰੀਆ ਕਾਰਨ ਪੱਤੇ ਦਾ ਝੁਲਸਾ", "Brown spot": "ਭੂਰੇ ਧੱਬਿਆਂ ਦਾ ਰੋਗ", "Leaf blast": "ਪੱਤੇ ਦਾ ਬਲਾਸਟ ਰੋਗ", "Leaf smut": "ਪੱਤੇ ਦਾ ਸਮਟ ਰੋਗ", "Healthy": "ਤੰਦਰੁਸਤ", "Early blight": "ਅਰਲੀ ਬਲਾਈਟ", "Late blight": "ਲੇਟ ਬਲਾਈਟ", "Powdery mildew": "ਪਾਊਡਰੀ ਮਿਲਡੀਊ", "Downy mildew": "ਡਾਊਨੀ ਮਿਲਡੀਊ" },
-    te: { "Bacterial leaf blight": "బాక్టీరియా ఆకు ఎండు తెగులు", "Brown spot": "గోధుమ మచ్చ తెగులు", "Leaf blast": "ఆకు బ్లాస్ట్ తెగులు", "Leaf smut": "ఆకు స్మట్ తెగులు", "Healthy": "ఆరోగ్యంగా ఉంది", "Early blight": "ఎర్లీ బ్లైట్", "Late blight": "లేట్ బ్లైట్", "Powdery mildew": "బూజు తెగులు", "Downy mildew": "డౌనీ మిల్డ్యూ" },
-    ta: { "Bacterial leaf blight": "பாக்டீரியா இலை கருகல் நோய்", "Brown spot": "பழுப்பு புள்ளி நோய்", "Leaf blast": "இலை வெடிப்பு நோய்", "Leaf smut": "இலை கரிப்பூட்டை நோய்", "Healthy": "ஆரோக்கியமானது", "Early blight": "ஆரம்ப கருகல் நோய்", "Late blight": "தாமத கருகல் நோய்", "Powdery mildew": "சாம்பல் பூஞ்சை நோய்", "Downy mildew": "டவுனி மில்டியூ" }
+    hi: { "Bacterial leaf blight": "जीवाणु पत्ती झुलसा", "Brown spot": "भूरा धब्बा रोग", "Leaf blast": "पत्ती ब्लास्ट रोग", "Leaf smut": "पत्ती कंड रोग", "Healthy": "स्वस्थ", "Early blight": "अगेती झुलसा", "Late blight": "पछेती झुलसा", "Powdery mildew": "चूर्णिल आसिता", "Downy mildew": "मृदुरोमिल आसिता" , "Bacterial Spot": "जीवाणु धब्बा रोग", "Leaf Mold": "पत्ती फफूंद रोग", "Septoria Leaf Spot": "सेप्टोरिया पत्ती धब्बा", "Spider Mites Infestation": "मकड़ी के कणों का प्रकोप", "Target Spot": "लक्ष्य धब्बा रोग", "Leaf Curl Virus": "पत्ती मरोड़ विषाणु", "Mosaic Virus": "मोज़ेक विषाणु"},
+    or: { "Bacterial leaf blight": "ଜୀବାଣୁ ପତ୍ର ପୋଡ଼ା ରୋଗ", "Brown spot": "ବାଦାମୀ ଦାଗ ରୋଗ", "Leaf blast": "ପତ୍ର ବ୍ଲାଷ୍ଟ ରୋଗ", "Leaf smut": "ପତ୍ର କାଜଳ ରୋଗ", "Healthy": "ସୁସ୍ଥ", "Early blight": "ପ୍ରାରମ୍ଭିକ ପୋଡ଼ା ରୋଗ", "Late blight": "ବିଳମ୍ବିତ ପୋଡ଼ା ରୋଗ", "Powdery mildew": "ଚୂର୍ଣ୍ଣିଳ ରୋଗ", "Downy mildew": "ଡାଉନି ମିଲ୍ଡିଉ" , "Bacterial Spot": "ବ୍ୟାକ୍ଟେରିଆଲ୍ ଦାଗ ରୋଗ", "Leaf Mold": "ପତ୍ର ଛାଞ୍ଚ ରୋଗ", "Septoria Leaf Spot": "ସେପ୍ଟୋରିଆ ପତ୍ର ଦାଗ", "Spider Mites Infestation": "ମକଡ଼ସା ମାଇଟ୍ ଆକ୍ରମଣ", "Target Spot": "ଟାର୍ଗେଟ୍ ଦାଗ ରୋଗ", "Leaf Curl Virus": "ପତ୍ର କୁଞ୍ଚନ ଭାଇରସ୍", "Mosaic Virus": "ମୋଜାଇକ୍ ଭାଇରସ୍"},
+    bn: { "Bacterial leaf blight": "ব্যাকটেরিয়াজনিত পাতার ঝলসা", "Brown spot": "বাদামি দাগ রোগ", "Leaf blast": "পাতার ব্লাস্ট রোগ", "Leaf smut": "পাতার স্মাট রোগ", "Healthy": "সুস্থ", "Early blight": "আর্লি ব্লাইট", "Late blight": "লেট ব্লাইট", "Powdery mildew": "পাউডারি মিলডিউ", "Downy mildew": "ডাউনি মিলডিউ" , "Bacterial Spot": "ব্যাকটেরিয়াজনিত দাগ রোগ", "Leaf Mold": "পাতার ছাঁচ রোগ", "Septoria Leaf Spot": "সেপ্টোরিয়া পাতার দাগ", "Spider Mites Infestation": "মাকড়সা মাইটের আক্রমণ", "Target Spot": "টার্গেট স্পট রোগ", "Leaf Curl Virus": "পাতা কুঁকড়ানো ভাইরাস", "Mosaic Virus": "মোজাইক ভাইরাস"},
+    gu: { "Bacterial leaf blight": "બેક્ટેરિયલ પાનનો સુકારો", "Brown spot": "ભૂરા ટપકાનો રોગ", "Leaf blast": "પાનનો બ્લાસ્ટ રોગ", "Leaf smut": "પાનનો સ્મટ રોગ", "Healthy": "તંદુરસ્ત", "Early blight": "પ્રારંભિક સુકારો", "Late blight": "મોડો સુકારો", "Powdery mildew": "પાવડરી મિલ્ડ્યુ", "Downy mildew": "ડાઉની મિલ્ડ્યુ" , "Bacterial Spot": "બેક્ટેરિયલ ડાઘ રોગ", "Leaf Mold": "પાનનો મોલ્ડ રોગ", "Septoria Leaf Spot": "સેપ્ટોરિયા પાનના ડાઘ", "Spider Mites Infestation": "સ્પાઈડર માઇટ્સનો ઉપદ્રવ", "Target Spot": "ટાર્ગેટ સ્પોટ રોગ", "Leaf Curl Virus": "પાન વળાંક વાયરસ", "Mosaic Virus": "મોઝેક વાયરસ"},
+    mr: { "Bacterial leaf blight": "जिवाणूजन्य पान करपा", "Brown spot": "तपकिरी ठिपक्यांचा रोग", "Leaf blast": "पानावरील ब्लास्ट रोग", "Leaf smut": "पानावरील स्मट रोग", "Healthy": "निरोगी", "Early blight": "अर्ली ब्लाइट", "Late blight": "लेट ब्लाइट", "Powdery mildew": "भुरी रोग", "Downy mildew": "केवडा रोग" , "Bacterial Spot": "जीवाणूजन्य ठिपक्यांचा रोग", "Leaf Mold": "पानावरील बुरशी", "Septoria Leaf Spot": "सेप्टोरिया पानावरील ठिपके", "Spider Mites Infestation": "कोळी माइट्सचा प्रादुर्भाव", "Target Spot": "टार्गेट स्पॉट रोग", "Leaf Curl Virus": "पान गुंडाळी विषाणू", "Mosaic Virus": "मोझॅक विषाणू"},
+    pa: { "Bacterial leaf blight": "ਬੈਕਟੀਰੀਆ ਕਾਰਨ ਪੱਤੇ ਦਾ ਝੁਲਸਾ", "Brown spot": "ਭੂਰੇ ਧੱਬਿਆਂ ਦਾ ਰੋਗ", "Leaf blast": "ਪੱਤੇ ਦਾ ਬਲਾਸਟ ਰੋਗ", "Leaf smut": "ਪੱਤੇ ਦਾ ਸਮਟ ਰੋਗ", "Healthy": "ਤੰਦਰੁਸਤ", "Early blight": "ਅਰਲੀ ਬਲਾਈਟ", "Late blight": "ਲੇਟ ਬਲਾਈਟ", "Powdery mildew": "ਪਾਊਡਰੀ ਮਿਲਡੀਊ", "Downy mildew": "ਡਾਊਨੀ ਮਿਲਡੀਊ" , "Bacterial Spot": "ਬੈਕਟੀਰੀਆ ਦੇ ਧੱਬਿਆਂ ਦਾ ਰੋਗ", "Leaf Mold": "ਪੱਤੇ ਦੀ ਫਫੂੰਦ", "Septoria Leaf Spot": "ਸੈਪਟੋਰੀਆ ਪੱਤੇ ਦੇ ਧੱਬੇ", "Spider Mites Infestation": "ਮੱਕੜੀ ਮਾਈਟਸ ਦਾ ਹਮਲਾ", "Target Spot": "ਟਾਰਗੇਟ ਸਪਾਟ ਰੋਗ", "Leaf Curl Virus": "ਪੱਤਾ ਮੋੜ ਵਾਇਰਸ", "Mosaic Virus": "ਮੋਜ਼ੇਕ ਵਾਇਰਸ"},
+    te: { "Bacterial leaf blight": "బాక్టీరియా ఆకు ఎండు తెగులు", "Brown spot": "గోధుమ మచ్చ తెగులు", "Leaf blast": "ఆకు బ్లాస్ట్ తెగులు", "Leaf smut": "ఆకు స్మట్ తెగులు", "Healthy": "ఆరోగ్యంగా ఉంది", "Early blight": "ఎర్లీ బ్లైట్", "Late blight": "లేట్ బ్లైట్", "Powdery mildew": "బూజు తెగులు", "Downy mildew": "డౌనీ మిల్డ్యూ" , "Bacterial Spot": "బాక్టీరియా మచ్చ తెగులు", "Leaf Mold": "ఆకు మోల్డ్ తెగులు", "Septoria Leaf Spot": "సెప్టోరియా ఆకు మచ్చ", "Spider Mites Infestation": "స్పైడర్ మైట్స్ దాడి", "Target Spot": "టార్గెట్ స్పాట్ తెగులు", "Leaf Curl Virus": "ఆకు ముడత వైరస్", "Mosaic Virus": "మొజాయిక్ వైరస్"},
+    ta: { "Bacterial leaf blight": "பாக்டீரியா இலை கருகல் நோய்", "Brown spot": "பழுப்பு புள்ளி நோய்", "Leaf blast": "இலை வெடிப்பு நோய்", "Leaf smut": "இலை கரிப்பூட்டை நோய்", "Healthy": "ஆரோக்கியமானது", "Early blight": "ஆரம்ப கருகல் நோய்", "Late blight": "தாமத கருகல் நோய்", "Powdery mildew": "சாம்பல் பூஞ்சை நோய்", "Downy mildew": "டவுனி மில்டியூ" , "Bacterial Spot": "பாக்டீரியா புள்ளி நோய்", "Leaf Mold": "இலை அச்சு நோய்", "Septoria Leaf Spot": "செப்டோரியா இலைப்புள்ளி", "Spider Mites Infestation": "சிலந்திப் பூச்சி தாக்குதல்", "Target Spot": "இலக்கு புள்ளி நோய்", "Leaf Curl Virus": "இலை சுருள் வைரஸ்", "Mosaic Virus": "மொசைக் வைரஸ்"}
 };
-
-Object.entries({hi: {'Fall Armyworm Infestation': 'फॉल आर्मीवर्म का प्रकोप', 'Maize Lethal Necrosis': 'मक्का का घातक नेक्रोसिस रोग', 'Healthy': 'स्वस्थ'},
-or: {'Fall Armyworm Infestation': 'ଫଲ୍ ଆର୍ମିୱର୍ମ ଆକ୍ରମଣ', 'Maize Lethal Necrosis': 'ମକାର ଘାତକ ନେକ୍ରୋସିସ୍ ରୋଗ', 'Healthy': 'ସୁସ୍ଥ'},
-bn: {'Fall Armyworm Infestation': 'ফল আর্মিওয়ার্মের আক্রমণ', 'Maize Lethal Necrosis': 'ভুট্টার লিথাল নেক্রোসিস রোগ', 'Healthy': 'সুস্থ'},
-gu: {'Fall Armyworm Infestation': 'ફોલ આર્મીવર્મનો ઉપદ્રવ', 'Maize Lethal Necrosis': 'મકાઈનો ઘાતક નેક્રોસિસ રોગ', 'Healthy': 'તંદુરસ્ત'},
-mr: {'Fall Armyworm Infestation': 'फॉल आर्मीवर्मचा प्रादुर्भाव', 'Maize Lethal Necrosis': 'मक्याचा घातक नेक्रोसिस रोग', 'Healthy': 'निरोगी'},
-pa: {'Fall Armyworm Infestation': 'ਫਾਲ ਆਰਮੀਵਰਮ ਦਾ ਹਮਲਾ', 'Maize Lethal Necrosis': 'ਮੱਕੀ ਦਾ ਘਾਤਕ ਨੈਕਰੋਸਿਸ ਰੋਗ', 'Healthy': 'ਤੰਦਰੁਸਤ'},
-te: {'Fall Armyworm Infestation': 'ఫాల్ ఆర్మీవర్మ్ ఉధృతి', 'Maize Lethal Necrosis': 'మొక్కజొన్న లెథల్ నెక్రోసిస్ వ్యాధి', 'Healthy': 'ఆరోగ్యంగా ఉంది'},
-ta: {'Fall Armyworm Infestation': 'பால் ஆர்மிவோர்ம் தாக்குதல்', 'Maize Lethal Necrosis': 'மக்காச்சோள கொடிய நெக்ரோசிஸ் நோய்', 'Healthy': 'ஆரோக்கியமானது'}}).forEach(([language, entries]) => {
-    Object.assign(diseaseNameTranslations[language], entries);
-});
 
 function translateDiseaseName(name) {
     const value = String(name ?? "");
@@ -1348,14 +1248,20 @@ function updateReportButton() {
 
     const hasEnvironmental = Boolean(environmentalReportData);
     const hasLeaf = Boolean(leafReportData);
-    const ready = hasEnvironmental || hasLeaf;
+    const activeTab = document.querySelector(".prediction-tab.active");
+    const activeTarget = activeTab?.dataset.target || "environment";
+    const readyForActiveTab = activeTarget === "leaf-disease" ? hasLeaf : hasEnvironmental;
 
-    downloadReportButton.hidden = !ready;
-    downloadReportButton.disabled = !ready;
+    if (pdfReportActions) {
+        pdfReportActions.hidden = !readyForActiveTab;
+    }
+
+    downloadReportButton.hidden = !readyForActiveTab;
+    downloadReportButton.disabled = !readyForActiveTab;
 
     if (shareReportButton) {
-        shareReportButton.hidden = !ready;
-        shareReportButton.disabled = !ready;
+        shareReportButton.hidden = !readyForActiveTab;
+        shareReportButton.disabled = !readyForActiveTab;
     }
 
     if (hasEnvironmental && hasLeaf) {
@@ -1703,9 +1609,13 @@ if (environmentalSection && leafSection && predictionTabs.length) {
                 item.classList.toggle("active", isActive);
                 item.setAttribute("aria-selected", String(isActive));
             });
+
+            updateReportButton();
         });
     });
 }
+
+updateReportButton();
 
 function escapeHTML(value) {
     return String(value ?? "")
@@ -1755,7 +1665,7 @@ function addPDFList(container, title, items) {
     const list = document.createElement("ul");
     items.forEach(item => {
         const li = document.createElement("li");
-        li.textContent = translateDiseaseContent(item);
+        li.textContent = item;
         list.appendChild(li);
     });
     container.appendChild(list);
@@ -1790,7 +1700,7 @@ function addPDFDiseaseDetails(container, info) {
     }
     addPDFSection(container, pdfText("diseaseDescription"));
     const description = document.createElement("p");
-    description.textContent = info.description ? translateDiseaseContent(info.description) : translateText("noDescription");
+    description.textContent = info.description || translateText("noDescription");
     container.appendChild(description);
     addPDFList(container, pdfText("symptoms"), info.symptoms);
     addPDFList(container, pdfText("possibleCauses"), info.causes);
@@ -2167,7 +2077,6 @@ function translateFeatureLabels() {
 }
 
 function translateDynamicElements() {
-    translateFarmerServiceCards();
     if (downloadReportButton && !downloadReportButton.disabled) {
         updateReportButton();
     }
@@ -2275,22 +2184,6 @@ function startStaticTranslationObserver() {
     });
 }
 
-function translateFarmerServiceCards() {
-    const cards = document.querySelectorAll(".services-grid .service-card");
-    const descriptions = ["pmKisanDescription", "pmFasalDescription", "soilCardDescription", "farmerPortalDescription", "mkisanDescription"];
-    const titles = [null, "pmFasal", "soilHealthCard", "farmerPortal", "mkisanPortal"];
-    cards.forEach((card, index) => {
-        const heading = card.querySelector("h3");
-        const paragraph = card.querySelector("p:not(.helpline-label):not(.helpline-number)");
-        const portalLink = card.querySelector("a");
-        if (heading && titles[index]) heading.textContent = translateText(titles[index]);
-        if (paragraph && descriptions[index]) paragraph.textContent = translateText(descriptions[index]);
-        if (portalLink) portalLink.textContent = translateText("visitPortal");
-        const helpline = card.querySelector(".helpline-label");
-        if (helpline) helpline.textContent = translateText("insuranceHelpline");
-    });
-}
-
 function applyLanguage(language) {
     if (!translations[language]) return;
 
@@ -2330,7 +2223,6 @@ function applyLanguage(language) {
 
     translateFeatureLabels();
     translateStaticTextNodes();
-    translateFarmerServiceCards();
     translateDynamicElements();
 
     const selector = document.getElementById("languageSelector");

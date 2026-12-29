@@ -140,28 +140,6 @@ section {
     box-shadow: 0 8px 20px rgba(31, 117, 65, 0.2);
 }
 
-.nav-menu-toggle {
-    display: none;
-}
-
-.language-selector {
-    padding: 9px 30px 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--white);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    max-width: 145px;
-}
-
-.language-selector:focus {
-    outline: 2px solid var(--green);
-    outline-offset: 2px;
-}
-
 .hero {
     position: relative;
     isolation: isolate;
@@ -380,21 +358,22 @@ section {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(10, 35, 15, 0.68), transparent 65%);
+    background: linear-gradient(
+        0deg,
+        rgba(10, 35, 15, 0.68),
+        transparent 65%
+    );
     z-index: 1;
     pointer-events: none;
 }
 
-.image-overlay,
-.floating-card {
-    display: none !important;
-}
-
 .image-overlay {
+    display: none !important;
     position: absolute;
     bottom: 25px;
     left: 25px;
     right: 25px;
+    display: flex;
     align-items: center;
     gap: 15px;
     color: white;
@@ -415,6 +394,7 @@ section {
 }
 
 .floating-card {
+    display: none !important;
     position: absolute;
     bottom: 25px;
     left: 7%;
@@ -422,6 +402,7 @@ section {
     padding: 17px 22px;
     border: 1px solid #edf3ed;
     border-radius: 10px;
+    display: flex;
     align-items: center;
     gap: 13px;
     box-shadow: 0 15px 40px rgba(20, 70, 35, 0.12);
@@ -516,7 +497,9 @@ section {
 
 .prediction-section {
     padding: 85px 20px;
-    background: radial-gradient(circle at 10% 10%, #e9f0df, transparent 25%), #f7f7f1;
+    background:
+        radial-gradient(circle at 10% 10%, #e9f0df, transparent 25%),
+        #f7f7f1;
 }
 
 .prediction-container {
@@ -941,7 +924,9 @@ select:disabled {
 
 .farmer-services {
     padding: 85px 7%;
-    background: radial-gradient(circle at 90% 10%, #e8eddd, transparent 30%), #f5f6ef;
+    background:
+        radial-gradient(circle at 90% 10%, #e8eddd, transparent 30%),
+        #f5f6ef;
     border-top: 1px solid #e6eadc;
     border-bottom: 1px solid #e6eadc;
 }
@@ -1191,58 +1176,8 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-.pdf-report-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-top: 25px;
-    text-align: center;
-}
-
-.pdf-report-actions button {
-    display: inline-flex;
-    flex: 1 1 220px;
-    width: auto;
-    min-width: 0;
-    max-width: 100%;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-}
-
-.pdf-report-actions p {
-    flex-basis: 100%;
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-.pdf-report-actions[hidden],
-.pdf-report-actions button[hidden],
-#downloadReportButton[hidden],
-#shareReportButton[hidden] {
-    display: none !important;
-}
-
-#shareReportButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--green, #17623a);
-    color: #ffffff;
-    border: 1px solid var(--green, #17623a);
-}
-
-#shareReportButton:hover {
-    background: var(--dark-green, #10452a);
-}
-
 @media (max-width: 1150px) {
+
     .nav-links {
         gap: 10px;
         font-size: 11px;
@@ -1255,6 +1190,7 @@ select:focus-visible {
 }
 
 @media (max-width: 1050px) {
+
     .features-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1265,65 +1201,6 @@ select:focus-visible {
 }
 
 @media (max-width: 850px) {
-    .nav-container {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        position: relative;
-        gap: 12px;
-    }
-
-    .brand {
-        margin-right: auto;
-    }
-
-    .language-selector {
-        margin-left: 0;
-        margin-right: 0;
-        max-width: 125px;
-    }
-
-    .nav-menu-toggle {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 12px;
-        border: 0;
-        background: transparent;
-        color: var(--green);
-        font-size: 28px;
-        line-height: 1;
-        cursor: pointer;
-        z-index: 1001;
-    }
-
-    .nav-links {
-        display: none !important;
-        flex-direction: column;
-        align-items: stretch;
-        order: 3;
-        width: 100%;
-        gap: 0;
-        padding: 10px 0;
-        margin: 0;
-        background: var(--white);
-        border-top: 1px solid var(--border);
-    }
-
-    .nav-links.mobile-menu-open {
-        display: flex !important;
-    }
-
-    .nav-links a {
-        display: block;
-        width: 100%;
-        padding: 13px 16px;
-        font-size: 14px;
-    }
-
-    .nav-button {
-        display: none !important;
-    }
 
     .hero-container {
         grid-template-columns: 1fr;
@@ -1335,29 +1212,17 @@ select:focus-visible {
         padding: 85px 6%;
     }
 
+    .nav-links {
+        display: none;
+    }
+
     .prediction-container {
         padding: 28px;
-    }
-
-    .pdf-report-actions {
-        flex-direction: column;
-        gap: 15px;
-        width: 100%;
-    }
-
-    .pdf-report-actions button {
-        flex: 0 1 auto;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .pdf-report-actions p {
-        flex-basis: 100%;
-        text-align: center;
     }
 }
 
 @media (max-width: 550px) {
+
     .navbar {
         padding: 15px 5%;
     }
@@ -1366,25 +1231,13 @@ select:focus-visible {
         font-size: 21px;
     }
 
-    .nav-menu-toggle {
-        font-size: 28px;
-        padding: 8px 10px;
-    }
-
-    .language-selector {
-        max-width: 110px;
-        font-size: 12px;
-        padding: 8px 5px;
-    }
-
-    .nav-links a {
-        padding: 14px 12px;
-        font-size: 14px;
+    .nav-button {
+        padding: 10px 12px;
+        font-size: 11px;
     }
 
     .hero {
-        min-height: 560px;
-        padding: 70px 6%;
+        padding: 60px 6%;
     }
 
     .hero h1 {
@@ -1394,6 +1247,11 @@ select:focus-visible {
 
     .hero-content > p {
         font-size: 14px;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 70px 6%;
     }
 
     .hero-features {
@@ -1474,6 +1332,11 @@ select:focus-visible {
         padding: 16px;
     }
 
+    .floating-card {
+        bottom: -18px;
+        padding: 13px 16px;
+    }
+
     .contact-container {
         padding: 32px 18px;
     }
@@ -1483,33 +1346,8 @@ select:focus-visible {
     }
 }
 
-@media (max-width: 400px) {
-    .nav-container {
-        gap: 8px;
-    }
-
-    .brand {
-        font-size: 19px;
-        gap: 6px;
-    }
-
-    .brand-icon {
-        font-size: 24px;
-    }
-
-    .language-selector {
-        max-width: 100px;
-        font-size: 11px;
-        padding: 8px 4px;
-    }
-
-    .nav-menu-toggle {
-        padding: 7px;
-        font-size: 25px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -1517,5 +1355,165 @@ select:focus-visible {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+
+.pdf-report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.pdf-report-actions button {
+    display: inline-flex;
+    flex: 1 1 220px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.pdf-report-actions p {
+    flex-basis: 100%;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.pdf-report-actions[hidden],
+.pdf-report-actions button[hidden],
+#downloadReportButton[hidden],
+#shareReportButton[hidden] {
+    display: none !important;
+}
+
+#shareReportButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-left: auto;
+    z-index: 1001;
+}
+
+@media (max-width: 850px) {
+    .nav-container {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex !important;
+    }
+
+    .nav-links {
+        display: none !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        order: 3;
+        gap: 0;
+        padding: 10px 0;
+        margin: 0;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.mobile-menu-open {
+        display: flex !important;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 13px 16px;
+    }
+
+    .nav-button {
+        display: none !important;
+    }
+
+    .pdf-report-actions {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .pdf-report-actions button {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .pdf-report-actions p {
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .mobile-menu-toggle {
+        font-size: 28px;
+        padding: 8px 10px;
+    }
+
+    .nav-links a {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+}
+
+
+.pdf-action-buttons {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.pdf-action-buttons button {
+    margin: 0;
+}
+
+.pdf-report-actions[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .pdf-action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .pdf-action-buttons button {
+        width: 100%;
+        max-width: 100%;
     }
 }
