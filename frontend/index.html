@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -25,6 +24,37 @@
 
         .nav-links {
             display: flex;
+        }
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .language-switcher label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green, #17623a);
+        }
+
+        .language-switcher select {
+            max-width: 115px;
+            padding: 8px 10px;
+            border: 1px solid #d5e3d8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #17623a;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .language-switcher select:focus {
+            outline: 2px solid #237a45;
+            outline-offset: 2px;
         }
 
         .pdf-report-actions {
@@ -54,8 +84,7 @@
             text-align: center;
         }
 
-        #downloadReport
-        n[hidden],
+        #downloadReportButton[hidden],
         #shareReportButton[hidden],
         #removeImageButton[hidden],
         .nav-menu-toggle[hidden] {
@@ -70,11 +99,25 @@
                 position: relative;
             }
 
+            .language-switcher {
+                margin-left: auto;
+                margin-right: 8px;
+            }
+
+            .language-switcher label {
+                display: none;
+            }
+
+            .language-switcher select {
+                max-width: 105px;
+                padding: 7px;
+            }
+
             .nav-menu-toggle {
                 display: inline-flex !important;
                 align-items: center;
                 justify-content: center;
-                margin-left: auto;
+                margin-left: 0 !important;
                 padding: 8px 12px;
                 border: 0;
                 background: transparent;
@@ -133,6 +176,16 @@
                 <span class="brand-icon">🌱</span>
                 <span>Agri<span class="brand-highlight">Vision</span></span>
             </a>
+
+            <div class="language-switcher">
+                <span aria-hidden="true">🌐</span>
+                <label for="languageSelector">Language</label>
+                <select id="languageSelector" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="or">ଓଡ଼ିଆ</option>
+                </select>
+            </div>
 
             <button
                 type="button"
