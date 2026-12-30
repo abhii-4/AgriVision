@@ -27,33 +27,21 @@
         }
 
         .language-switcher {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-shrink: 0;
-            margin-left: 12px;
-        }
-
-        .language-switcher label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--green, #17623a);
-        }
-
-        .language-switcher select {
-            max-width: 115px;
-            padding: 8px 10px;
-            border: 1px solid #d5e3d8;
-            border-radius: 8px;
+            min-width: 115px;
+            max-width: 145px;
+            padding: 9px 10px;
+            border: 1px solid #d5e4d8;
+            border-radius: 7px;
             background: #ffffff;
-            color: #17623a;
-            font: inherit;
-            font-size: 13px;
+            color: #17452d;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
-        .language-switcher select:focus {
-            outline: 2px solid #237a45;
+        .language-switcher:focus {
+            outline: 2px solid #91c99b;
             outline-offset: 2px;
         }
 
@@ -91,6 +79,13 @@
             display: none !important;
         }
 
+        @media (max-width: 1150px) {
+            .language-switcher {
+                min-width: 105px;
+                max-width: 125px;
+            }
+        }
+
         @media (max-width: 850px) {
             .nav-container {
                 display: flex;
@@ -99,25 +94,11 @@
                 position: relative;
             }
 
-            .language-switcher {
-                margin-left: auto;
-                margin-right: 8px;
-            }
-
-            .language-switcher label {
-                display: none;
-            }
-
-            .language-switcher select {
-                max-width: 105px;
-                padding: 7px;
-            }
-
             .nav-menu-toggle {
                 display: inline-flex !important;
                 align-items: center;
                 justify-content: center;
-                margin-left: 0 !important;
+                margin-left: auto;
                 padding: 8px 12px;
                 border: 0;
                 background: transparent;
@@ -131,7 +112,7 @@
                 display: none !important;
                 flex-direction: column;
                 align-items: stretch;
-                order: 3;
+                order: 4;
                 width: 100%;
                 margin: 0;
                 padding: 10px 0;
@@ -147,6 +128,12 @@
                 display: block;
                 width: 100%;
                 padding: 13px 16px;
+            }
+
+            .language-switcher {
+                order: 3;
+                margin: 8px 0;
+                max-width: 100%;
             }
 
             .nav-button {
@@ -177,16 +164,6 @@
                 <span>Agri<span class="brand-highlight">Vision</span></span>
             </a>
 
-            <div class="language-switcher">
-                <span aria-hidden="true">🌐</span>
-                <label for="languageSelector">Language</label>
-                <select id="languageSelector" aria-label="Select language">
-                    <option value="en">English</option>
-                    <option value="hi">हिंदी</option>
-                    <option value="or">ଓଡ଼ିଆ</option>
-                </select>
-            </div>
-
             <button
                 type="button"
                 class="nav-menu-toggle"
@@ -206,6 +183,23 @@
                 <a href="#about">About</a>
                 <a href="mailto:developer@gmail.com">Contact</a>
             </div>
+
+            <select
+                id="languageSelector"
+                class="language-switcher"
+                aria-label="Select language">
+
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="or">ଓଡ଼ିଆ</option>
+                <option value="bn">বাংলা</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="mr">मराठी</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="te">తెలుగు</option>
+                <option value="ta">தமிழ்</option>
+
+            </select>
 
             <a href="#prediction" class="nav-button">
                 Get Started →
