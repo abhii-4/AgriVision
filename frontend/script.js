@@ -21,6 +21,7 @@ const predictButton = document.getElementById("predictButton");
 const leafImage = document.getElementById("leafImage");
 const imagePreview = document.getElementById("imagePreview");
 const imageResult = document.getElementById("imageResult");
+const leafAnalysisIndicator = document.getElementById("leafAnalysisIndicator");
 const imagePredictButton = document.getElementById("imagePredictButton");
 const removeImageButton = document.getElementById("removeImageButton");
 const uploadArea = document.querySelector(".upload-area");
@@ -62,6 +63,9 @@ let currentLanguage = "en";
 
 const translations = {
     en: {
+        analyzingLeafTitle: 'Analyzing Leaf...',
+        analyzingLeafDescription: 'Our AI is scanning the leaf image and checking for possible diseases.',
+        leafUploadInstruction: 'Upload a clear image of a Pepper, Potato, or Tomato leaf to identify possible diseases.',
         home: "Home",
         diseasePrediction: "Disease Prediction",
         environmentalAnalysis: "Environmental Analysis",
@@ -178,6 +182,9 @@ const translations = {
         sharePDFError: "Could not share the PDF. Please download it and share manually."
     },
     hi: {
+        analyzingLeafTitle: 'पत्ती का विश्लेषण हो रहा है...',
+        analyzingLeafDescription: 'हमारा AI पत्ती की तस्वीर को स्कैन करके संभावित रोगों की जाँच कर रहा है।',
+        leafUploadInstruction: 'CNN मॉडल से संभावित रोगों की पहचान करने के लिए मिर्च, आलू या टमाटर के पत्ते की साफ तस्वीर अपलोड करें।',
         home: "होम",
         diseasePrediction: "रोग की भविष्यवाणी",
         environmentalAnalysis: "पर्यावरण विश्लेषण",
@@ -263,6 +270,9 @@ const translations = {
         independentProject: "AgriVision एक स्वतंत्र परियोजना है, सरकारी वेबसाइट नहीं।"
     },
     or: {
+        analyzingLeafTitle: 'ପତ୍ର ବିଶ୍ଳେଷଣ ହେଉଛି...',
+        analyzingLeafDescription: 'ଆମର AI ପତ୍ର ଛବିକୁ ସ୍କାନ୍ କରି ସମ୍ଭାବ୍ୟ ରୋଗ ଯାଞ୍ଚ କରୁଛି।',
+        leafUploadInstruction: 'CNN ମଡେଲ୍ ଦ୍ୱାରା ସମ୍ଭାବ୍ୟ ରୋଗ ଚିହ୍ନଟ କରିବାକୁ ଲଙ୍କା, ଆଳୁ କିମ୍ବା ଟମାଟୋ ପତ୍ରର ଏକ ସ୍ପଷ୍ଟ ଛବି ଅପଲୋଡ୍ କରନ୍ତୁ।',
         home: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
         diseasePrediction: "ରୋଗ ପୂର୍ବାନୁମାନ",
         environmentalAnalysis: "ପରିବେଶ ବିଶ୍ଳେଷଣ",
@@ -351,6 +361,9 @@ const translations = {
 
 const additionalTranslations = {
     bn: {
+        analyzingLeafTitle: 'পাতা বিশ্লেষণ করা হচ্ছে...',
+        analyzingLeafDescription: 'আমাদের AI পাতার ছবি স্ক্যান করে সম্ভাব্য রোগ পরীক্ষা করছে।',
+        leafUploadInstruction: 'CNN মডেল ব্যবহার করে সম্ভাব্য রোগ শনাক্ত করতে মরিচ, আলু বা টমেটো পাতার একটি পরিষ্কার ছবি আপলোড করুন।',
         home: "হোম",
         diseasePrediction: "রোগের পূর্বাভাস",
         environmentalAnalysis: "পরিবেশ বিশ্লেষণ",
@@ -436,6 +449,9 @@ const additionalTranslations = {
         independentProject: "AgriVision একটি স্বাধীন প্রকল্প, সরকারি ওয়েবসাইট নয়।"
     },
     gu: {
+        analyzingLeafTitle: 'પાંદડાનું વિશ્લેષણ થઈ રહ્યું છે...',
+        analyzingLeafDescription: 'અમારું AI પાંદડાની તસવીર સ્કેન કરીને સંભવિત રોગોની તપાસ કરી રહ્યું છે.',
+        leafUploadInstruction: 'CNN મોડેલ દ્વારા સંભવિત રોગો ઓળખવા માટે મરચાં, બટાકા અથવા ટામેટાના પાનની સ્પષ્ટ તસવીર અપલોડ કરો.',
         home: "હોમ",
         diseasePrediction: "રોગની આગાહી",
         environmentalAnalysis: "પર્યાવરણ વિશ્લેષણ",
@@ -521,6 +537,9 @@ const additionalTranslations = {
         independentProject: "AgriVision એક સ્વતંત્ર પ્રોજેક્ટ છે, સરકારી વેબસાઇટ નથી."
     },
     mr: {
+        analyzingLeafTitle: 'पानाचे विश्लेषण सुरू आहे...',
+        analyzingLeafDescription: 'आमचे AI पानाची प्रतिमा स्कॅन करून संभाव्य रोग तपासत आहे.',
+        leafUploadInstruction: 'CNN मॉडेलद्वारे संभाव्य रोग ओळखण्यासाठी मिरची, बटाटा किंवा टोमॅटोच्या पानाचा स्पष्ट फोटो अपलोड करा.',
         home: "मुख्यपृष्ठ",
         diseasePrediction: "रोगाचा अंदाज",
         environmentalAnalysis: "पर्यावरण विश्लेषण",
@@ -606,6 +625,9 @@ const additionalTranslations = {
         independentProject: "AgriVision हा स्वतंत्र प्रकल्प आहे, सरकारी वेबसाइट नाही."
     },
     pa: {
+        analyzingLeafTitle: 'ਪੱਤੇ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ...',
+        analyzingLeafDescription: 'ਸਾਡਾ AI ਪੱਤੇ ਦੀ ਤਸਵੀਰ ਸਕੈਨ ਕਰਕੇ ਸੰਭਾਵਿਤ ਬਿਮਾਰੀਆਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ।',
+        leafUploadInstruction: 'CNN ਮਾਡਲ ਰਾਹੀਂ ਸੰਭਾਵਿਤ ਬਿਮਾਰੀਆਂ ਦੀ ਪਛਾਣ ਕਰਨ ਲਈ ਮਿਰਚ, ਆਲੂ ਜਾਂ ਟਮਾਟਰ ਦੇ ਪੱਤੇ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਅੱਪਲੋਡ ਕਰੋ।',
         home: "ਮੁੱਖ ਪੰਨਾ",
         diseasePrediction: "ਬਿਮਾਰੀ ਦੀ ਭਵਿੱਖਬਾਣੀ",
         environmentalAnalysis: "ਵਾਤਾਵਰਣ ਵਿਸ਼ਲੇਸ਼ਣ",
@@ -691,6 +713,9 @@ const additionalTranslations = {
         independentProject: "AgriVision ਇੱਕ ਸੁਤੰਤਰ ਪ੍ਰੋਜੈਕਟ ਹੈ, ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਨਹੀਂ।"
     },
     te: {
+        analyzingLeafTitle: 'ఆకును విశ్లేషిస్తోంది...',
+        analyzingLeafDescription: 'మా AI ఆకు చిత్రాన్ని స్కాన్ చేసి సంభావ్య వ్యాధులను పరిశీలిస్తోంది.',
+        leafUploadInstruction: 'CNN మోడల్‌తో సంభావ్య వ్యాధులను గుర్తించడానికి మిరప, బంగాళాదుంప లేదా టమోటా ఆకు యొక్క స్పష్టమైన చిత్రాన్ని అప్‌లోడ్ చేయండి.',
         home: "హోమ్",
         diseasePrediction: "వ్యాధి అంచనా",
         environmentalAnalysis: "పర్యావరణ విశ్లేషణ",
@@ -776,6 +801,9 @@ const additionalTranslations = {
         independentProject: "AgriVision ఒక స్వతంత్ర ప్రాజెక్ట్, ప్రభుత్వ వెబ్‌సైట్ కాదు."
     },
     ta: {
+        analyzingLeafTitle: 'இலை பகுப்பாய்வு செய்யப்படுகிறது...',
+        analyzingLeafDescription: 'எங்கள் AI இலைப் படத்தை ஸ்கேன் செய்து சாத்தியமான நோய்களைச் சரிபார்க்கிறது.',
+        leafUploadInstruction: 'CNN மாதிரியைப் பயன்படுத்தி சாத்தியமான நோய்களைக் கண்டறிய மிளகாய், உருளைக்கிழங்கு அல்லது தக்காளி இலையின் தெளிவான படத்தைப் பதிவேற்றவும்.',
         home: "முகப்பு",
         diseasePrediction: "நோய் கணிப்பு",
         environmentalAnalysis: "சுற்றுச்சூழல் பகுப்பாய்வு",
@@ -1542,7 +1570,8 @@ if (imagePredictButton && leafImage && imageResult) {
             imagePredictButton.innerHTML =
                 `<span>${translateText("analyzingImage")}</span><span>⏳</span>`;
 
-            imageResult.textContent = translateText("analyzingLeafImage");
+            if (leafAnalysisIndicator) leafAnalysisIndicator.hidden = false;
+            imageResult.textContent = "";
 
             try {
                 const response = await fetch(
@@ -1575,6 +1604,7 @@ if (imagePredictButton && leafImage && imageResult) {
                 console.error("Image Prediction Error:", error);
 
             } finally {
+                if (leafAnalysisIndicator) leafAnalysisIndicator.hidden = true;
                 imagePredictButton.disabled = false;
                 imagePredictButton.innerHTML =
                     `<span>${translateText("detectLeafDisease")}</span><span>→</span>`;
@@ -2200,6 +2230,11 @@ function applyLanguage(language) {
             element.innerHTML = translated;
         }
     });
+
+    if (imagePredictButton && imagePredictButton.disabled) {
+        imagePredictButton.innerHTML =
+            `<span>${translateText("analyzingImage")}</span><span>⏳</span>`;
+    }
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
         element.placeholder = translateText(element.dataset.i18nPlaceholder);
