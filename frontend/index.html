@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#237a45">
-    <meta name="description" content="AgriVision - AI-powered crop disease prediction, smart farming assistance and useful farmer services.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🌱%3C/text%3E%3C/svg%3E">
+    <meta name="description"
+        content="AgriVision - AI-powered crop disease prediction, smart farming assistance and useful farmer services.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🌱%3C/text%3E%3C/svg%3E">
 
     <title>AgriVision | Smart Farming Assistant</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
@@ -22,10 +26,40 @@
             display: none !important;
         }
 
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .nav-links {
             display: flex;
         }
 
+<<<<<<< HEAD
+=======
+        .nav-language-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 18px;
+            margin-right: 18px;
+        }
+
+        .nav-language-control .language-switcher {
+            width: 135px;
+            min-width: 135px;
+            max-width: 135px;
+        }
+
+>>>>>>> 2fd6210 (Update frontend with animation)
         .language-switcher {
             min-width: 115px;
             max-width: 145px;
@@ -80,8 +114,14 @@
         }
 
         @media (max-width: 1150px) {
+<<<<<<< HEAD
             .language-switcher {
                 min-width: 105px;
+=======
+            .nav-language-control .language-switcher {
+                width: 125px;
+                min-width: 125px;
+>>>>>>> 2fd6210 (Update frontend with animation)
                 max-width: 125px;
             }
         }
@@ -130,9 +170,30 @@
                 padding: 13px 16px;
             }
 
+<<<<<<< HEAD
             .language-switcher {
                 order: 3;
                 margin: 8px 0;
+=======
+            .brand {
+                order: 0;
+            }
+
+            .nav-language-control {
+                order: 1;
+                margin: 8px 0 8px 12px;
+                width: auto;
+            }
+
+            .nav-menu-toggle {
+                order: 2;
+                margin-left: auto;
+            }
+
+            .nav-language-control .language-switcher {
+                width: 145px;
+                min-width: 120px;
+>>>>>>> 2fd6210 (Update frontend with animation)
                 max-width: 100%;
             }
 
@@ -151,6 +212,149 @@
                 max-width: 100%;
             }
         }
+
+        .leaf-analysis-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: min(100%, 420px);
+            margin: 24px auto;
+            padding: 28px 20px;
+            border: 1px solid #dcebdc;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #f7fcf6, #edf7ed);
+            text-align: center;
+        }
+
+        .leaf-analysis-indicator[hidden] {
+            display: none !important;
+        }
+
+        .leaf-scan-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+            border: 2px solid #b9d9bd;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 15%, #e7f5e7 72%);
+            box-shadow: 0 0 0 9px rgba(48, 130, 69, 0.06);
+        }
+
+        .leaf-scan-icon {
+            font-size: 76px;
+            line-height: 1;
+            animation: leafFloat 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 5px rgba(23, 98, 58, 0.16));
+        }
+
+        .leaf-scan-line {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            top: 15%;
+            height: 3px;
+            border-radius: 50%;
+            background: #28a653;
+            box-shadow: 0 0 9px 3px rgba(40, 166, 83, 0.38);
+            animation: leafScan 2s ease-in-out infinite;
+        }
+
+        .leaf-scan-ring {
+            position: absolute;
+            inset: 9px;
+            border: 1px dashed rgba(40, 130, 65, 0.38);
+            border-radius: 50%;
+            animation: leafRotate 8s linear infinite;
+        }
+
+        .leaf-analysis-title {
+            margin: 5px 0 0;
+            color: #17623a;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .leaf-analysis-description {
+            margin: 0;
+            color: #607565;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .leaf-loading-dots::after {
+            display: inline-block;
+            width: 1.5em;
+            text-align: left;
+            content: '';
+            animation: loadingDots 1.4s steps(4, end) infinite;
+        }
+
+        @keyframes leafScan {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.65;
+            }
+
+            50% {
+                transform: translateY(105px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes leafFloat {
+
+            0%,
+            100% {
+                transform: translateY(3px) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+        }
+
+        @keyframes leafRotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes loadingDots {
+            0% {
+                content: '';
+            }
+
+            25% {
+                content: '.';
+            }
+
+            50% {
+                content: '..';
+            }
+
+            75%,
+            100% {
+                content: '...';
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .leaf-scan-icon,
+            .leaf-scan-line,
+            .leaf-scan-ring,
+            .leaf-loading-dots::after {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
@@ -164,13 +368,23 @@
                 <span>Agri<span class="brand-highlight">Vision</span></span>
             </a>
 
-            <button
-                type="button"
-                class="nav-menu-toggle"
-                id="navMenuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navLinks">
+            <div class="nav-language-control">
+                <label for="languageSelector" class="visually-hidden">Select language</label>
+                <select id="languageSelector" class="language-switcher" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="or">ଓଡ଼ିଆ</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="mr">मराठी</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ta">தமிழ்</option>
+                </select>
+            </div>
+
+            <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="navLinks">
                 <span>•••</span>
             </button>
 
@@ -257,33 +471,17 @@
 
                         <div class="hero-slideshow">
 
-                            <img
-                                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
-                                alt="Green agricultural fields"
-                                class="slide slide-1"
-                                fetchpriority="high"
-                            >
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+                                alt="Green agricultural fields" class="slide slide-1" fetchpriority="high">
 
-                            <img
-                                src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1200&q=85"
-                                alt="Golden agricultural landscape"
-                                class="slide slide-2"
-                                loading="lazy"
-                            >
+                            <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1200&q=85"
+                                alt="Golden agricultural landscape" class="slide slide-2" loading="lazy">
 
-                            <img
-                                src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85"
-                                alt="Agricultural farming"
-                                class="slide slide-3"
-                                loading="lazy"
-                            >
+                            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85"
+                                alt="Agricultural farming" class="slide slide-3" loading="lazy">
 
-                            <img
-                                src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=85"
-                                alt="Rural farmland"
-                                class="slide slide-4"
-                                loading="lazy"
-                            >
+                            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=85"
+                                alt="Rural farmland" class="slide slide-4" loading="lazy">
 
                         </div>
 
@@ -447,32 +645,18 @@
 
                     </form>
 
-                    <div
-                        id="result"
-                        class="result-container"
-                        aria-live="polite"
-                        aria-atomic="true">
+                    <div id="result" class="result-container" aria-live="polite" aria-atomic="true">
                     </div>
 
                     <div class="pdf-report-actions" hidden>
 
                         <div class="pdf-action-buttons">
 
-                            <button
-                                type="button"
-                                id="downloadReportButton"
-                                class="primary-button"
-                                hidden
-                                disabled>
+                            <button type="button" id="downloadReportButton" class="primary-button" hidden disabled>
                                 Download Combined PDF Report ↓
                             </button>
 
-                            <button
-                                type="button"
-                                id="shareReportButton"
-                                class="primary-button"
-                                hidden
-                                disabled>
+                            <button type="button" id="shareReportButton" class="primary-button" hidden disabled>
                                 Share PDF ↗
                             </button>
 
@@ -492,9 +676,9 @@
 
                         <div>
                             <h3>Leaf Disease Detection</h3>
-                            <b>
+                            <b data-i18n="leafUploadInstruction">
                                 Upload a clear image of a Pepper, Potato, or Tomato leaf
-                                to identify possible diseases using the CNN model.
+                                to identify possible diseases.
                             </b>
                         </div>
 
@@ -526,26 +710,14 @@
 
                             </label>
 
-                            <input
-                                type="file"
-                                id="leafImage"
-                                name="image"
-                                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                                required
-                            >
+                            <input type="file" id="leafImage" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                                required>
 
                             <div class="image-preview-container">
 
-                                <img
-                                    id="imagePreview"
-                                    alt="Uploaded leaf image preview"
-                                >
+                                <img id="imagePreview" alt="Uploaded leaf image preview">
 
-                                <button
-                                    type="button"
-                                    id="removeImageButton"
-                                    class="remove-image"
-                                    hidden>
+                                <button type="button" id="removeImageButton" class="remove-image" hidden>
                                     Remove Image
                                 </button>
 
@@ -561,21 +733,26 @@
                             </p>
                         </div>
 
-                        <button
-                            type="submit"
-                            id="imagePredictButton"
-                            class="primary-button">
+                        <button type="submit" id="imagePredictButton" class="primary-button">
                             <span>Detect Leaf Disease</span>
                             <span>→</span>
                         </button>
 
                     </form>
 
-                    <div
-                        id="imageResult"
-                        class="result-container"
-                        aria-live="polite"
-                        aria-atomic="true">
+                    <div id="leafAnalysisIndicator" class="leaf-analysis-indicator" role="status" aria-live="polite"
+                        hidden>
+                        <div class="leaf-scan-visual" aria-hidden="true">
+                            <span class="leaf-scan-ring"></span>
+                            <span class="leaf-scan-icon">🍃</span>
+                            <span class="leaf-scan-line"></span>
+                        </div>
+                        <h3 class="leaf-analysis-title" data-i18n="analyzingLeafTitle">Analyzing Leaf...</h3>
+                        <p class="leaf-analysis-description" data-i18n="analyzingLeafDescription">Our AI is scanning the
+                            leaf image and checking for possible diseases.</p>
+                    </div>
+
+                    <div id="imageResult" class="result-container" aria-live="polite" aria-atomic="true">
                     </div>
 
                 </section>
